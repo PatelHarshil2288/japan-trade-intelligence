@@ -58,7 +58,7 @@ Status: proposed for the first historical overview using the repository's curren
 - Top-five share means the sum of the five largest partner shares for that direction and year.
 - HHI is the sum of squared partner shares multiplied by 10,000. Show it as a concentration measure only; do not attach a risk grade or unsupported threshold.
 - Year-over-year partner movements are value differences against the prior year. Share changes are percentage-point differences using each year's direction total; these are arithmetic contributions, not causal explanations.
-- The interactive two-year comparison may use any two archive years. Compare nominal annual exports, imports, total trade, and balance, plus partner-code value and share changes; do not call changes causes. Omit HS product comparisons unless a defensible cross-vintage concordance is added.
+- The interactive two-year comparison may use any two archive years. Compare nominal annual exports, imports, total trade, and balance, plus partner-code value and share changes. Its brief is assembled from fixed arithmetic rules; do not call changes causes. Its CSV export contains the four annual measures and every changed partner code for both directions in the selected pair. Omit HS product comparisons unless a defensible cross-vintage concordance is added.
 
 ## Geographic partner map rules
 

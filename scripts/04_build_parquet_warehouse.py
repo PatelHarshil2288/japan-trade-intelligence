@@ -4,7 +4,7 @@ import duckdb
 import time
 import sys
 
-PROJECT = Path(r"D:\Japan_Trade_Intelligence")
+PROJECT = Path(__file__).resolve().parents[1]
 
 CSV_FILE = PROJECT / "data" / "raw" / "custom_1988_2020.csv"
 OUTPUT_DIR = PROJECT / "data" / "processed" / "parquet"
@@ -40,12 +40,6 @@ def main():
     if not CSV_FILE.exists():
         raise FileNotFoundError(CSV_FILE)
 
-    if OUTPUT_FILE.exists():
-        raise FileExistsError(
-            f"Output already exists: {OUTPUT_FILE}\n"
-            "Move or rename it before rebuilding."
-        )
-
     con = duckdb.connect()
 
     try:
@@ -64,9 +58,13 @@ def main():
         csv_path = CSV_FILE.as_posix().replace("'", "''")
         output_path = OUTPUT_FILE.as_posix().replace("'", "''")
 
-        log("Starting CSV to Parquet conversion.")
+        parquet_path = OUTPUT_FILE.as_posix().replace("'", "''")
 
-        query = f"""
+        if OUTPUT_FILE.exists():
+            log("Existing Parquet warehouse found; validating it without overwriting it.")
+        else:
+            log("Starting CSV to Parquet conversion.")
+            query = f"""
         COPY (
             SELECT
                 CAST(column0 AS BIGINT) AS ym,
@@ -97,14 +95,10 @@ def main():
         TO '{output_path}'
         (FORMAT PARQUET, COMPRESSION ZSTD);
         """
+            con.execute(query)
+            log("Parquet conversion completed.")
 
-        con.execute(query)
-
-        log("Parquet conversion completed.")
-
-        log("Validating generated Parquet file.")
-
-        parquet_path = OUTPUT_FILE.as_posix().replace("'", "''")
+        log("Validating Parquet warehouse.")
 
         validation = con.execute(f"""
             SELECT

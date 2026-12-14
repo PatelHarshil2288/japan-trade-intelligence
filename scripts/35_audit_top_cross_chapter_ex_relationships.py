@@ -6,7 +6,7 @@ import pandas as pd
 # Phase 35: Audit top-ranked cross-chapter EX relationships
 # ------------------------------------------------------------
 
-ROOT = Path(r"D:\Japan_Trade_Intelligence")
+ROOT = Path(__file__).resolve().parents[1]
 AGG = ROOT / "data" / "processed" / "aggregated"
 
 RANKING_FILE = AGG / "34_cross_chapter_ex_code_rankings.csv"

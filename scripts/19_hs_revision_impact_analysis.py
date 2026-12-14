@@ -11,7 +11,7 @@ import pandas as pd
 
 START_TIME = time.time()
 
-PROJECT_DIR = Path(r"D:\Japan_Trade_Intelligence")
+PROJECT_DIR = Path(__file__).resolve().parents[1]
 PARQUET_FILE = (
     PROJECT_DIR / "data" / "processed" / "parquet"
     / "japan_trade.parquet"

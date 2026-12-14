@@ -2,7 +2,7 @@
 from pathlib import Path
 import duckdb
 
-PROJECT = Path(r"D:\Japan_Trade_Intelligence")
+PROJECT = Path(__file__).resolve().parents[1]
 
 PARQUET = PROJECT / "data/processed/parquet/japan_trade.parquet"
 OUTPUT = PROJECT / "data/processed/aggregated"

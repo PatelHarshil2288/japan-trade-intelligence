@@ -3,7 +3,7 @@ import csv
 import re
 from openpyxl import load_workbook
 
-ROOT = Path(r"D:\Japan_Trade_Intelligence")
+ROOT = Path(__file__).resolve().parents[1]
 REFERENCE_DIR = ROOT / "data" / "reference" / "hs_concordance"
 
 WORKBOOK_NAME = "HS2017toHS2012ConversionAndCorrelationTables.xlsx"

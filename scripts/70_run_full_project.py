@@ -1,0 +1,237 @@
+"""Run the Japan Trade Intelligence pipeline in dependency order.
+
+The optional loopback server is health-checked after the dashboards build.
+Its model endpoint is never called by this runner.
+"""
+
+from __future__ import annotations
+
+import os
+import argparse
+import socket
+import subprocess
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+from urllib.request import urlopen
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
+LOG_ROOT = ROOT / "logs" / "project_runs"
+REPORT = ROOT / "reports" / "71_project_execution_report.md"
+PIPELINE_ORDER = [*range(67), 68, 67]
+
+
+def find_script(number: int) -> Path:
+    matches = sorted(SCRIPTS.glob(f"{number:02d}_*.py"))
+    if len(matches) != 1:
+        raise FileNotFoundError(
+            f"Expected one script numbered {number:02d}; found {len(matches)}."
+        )
+    return matches[0]
+
+
+def run_script(script: Path, log_path: Path) -> tuple[int, float]:
+    started = time.perf_counter()
+    process = subprocess.Popen(
+        [sys.executable, str(script)],
+        cwd=ROOT,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        bufsize=1,
+    )
+    assert process.stdout is not None
+    with log_path.open("w", encoding="utf-8", newline="") as log:
+        for line in process.stdout:
+            sys.stdout.write(line)
+            sys.stdout.flush()
+            log.write(line)
+    return_code = process.wait()
+    return return_code, time.perf_counter() - started
+
+
+def free_loopback_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        probe.bind(("127.0.0.1", 0))
+        return int(probe.getsockname()[1])
+
+
+def check_local_server(log_path: Path) -> tuple[bool, float, str]:
+    started = time.perf_counter()
+    port = free_loopback_port()
+    env = os.environ.copy()
+    env.pop("OPENAI_API_KEY", None)
+    env["TRADE_APP_PORT"] = str(port)
+    env["PYTHONIOENCODING"] = "utf-8"
+    script = find_script(69)
+    process = subprocess.Popen(
+        [sys.executable, str(script)],
+        cwd=ROOT,
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    output = ""
+    result = ""
+    passed = False
+    try:
+        status = None
+        for _ in range(40):
+            if process.poll() is not None:
+                raise RuntimeError(f"Local server exited with {process.returncode}.")
+            try:
+                with urlopen(f"http://127.0.0.1:{port}/api/status", timeout=2) as response:
+                    status = response.read().decode("utf-8")
+                break
+            except OSError:
+                time.sleep(0.25)
+        if status is None:
+            raise TimeoutError("Local server status route did not respond.")
+
+        with urlopen(f"http://127.0.0.1:{port}/", timeout=5) as response:
+            dashboard = response.read()
+            content_type = response.headers.get("Content-Type", "")
+        if b"Japan Trade Intelligence" not in dashboard or "text/html" not in content_type:
+            raise RuntimeError("Local server did not return the dashboard HTML.")
+
+        import json
+
+        status_data = json.loads(status)
+        if status_data.get("ready") is not False:
+            raise RuntimeError("Server smoke test must run with no API key configured.")
+        result = (
+            f"PASS — dashboard HTTP 200 ({len(dashboard):,} bytes); "
+            f"status route returned model {status_data.get('model')} with no API key."
+        )
+        passed = True
+    except Exception as error:
+        result = f"FAIL — {type(error).__name__}: {error}"
+    finally:
+        process.terminate()
+        try:
+            output, _ = process.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            output, _ = process.communicate()
+        with log_path.open("w", encoding="utf-8", newline="") as log:
+            log.write(output)
+            log.write(result + "\n")
+
+    return passed, time.perf_counter() - started, result
+
+
+def write_report(
+    run_id: str,
+    rows: list[dict[str, object]],
+    overall: str,
+    scope: str,
+) -> None:
+    lines = [
+        "# Project Execution Report",
+        "",
+        f"Run ID: `{run_id}`",
+        f"Scope: {scope}",
+        f"Overall result: **{overall}**",
+        "",
+        "Scripts run in dependency order. Script 68 is included before script 67 when the overview build is selected. Script 69 is started briefly for a loopback health check when script 67 runs, with `OPENAI_API_KEY` removed; no model request is sent.",
+        "",
+        "The full project inspection, validation results, repairs and interpretation limits are in the [completion audit](71_project_completion_audit.md).",
+        "",
+        "| Step | Result | Seconds | Log |",
+        "|---|---:|---:|---|",
+    ]
+    for row in rows:
+        lines.append(
+            f"| `{row['name']}` | **{row['status']}** | {row['seconds']:.1f} | `../logs/project_runs/{run_id}/{row['log']}` |"
+        )
+    lines.extend(
+        [
+            "",
+            "Generated dashboards:",
+            "",
+            "- `japan_trade_overview_1988_2020.html` — historical overview",
+            "- `semiconductor_trade_dashboard_2017_2020.html` — semiconductor drilldown",
+            "",
+        ]
+    )
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text("\n".join(lines), encoding="utf-8")
+
+
+def main() -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except AttributeError:
+        pass
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--start-at", type=int, default=0, help="First numbered script to run (default: 0).")
+    parser.add_argument("--through", type=int, default=68, help="Last numbered script to run (default: 68).")
+    args = parser.parse_args()
+    if args.start_at < 0 or args.through > 68 or args.start_at > args.through:
+        parser.error("Use a range from 0 through 68, with start-at <= through.")
+
+    selected_order = [
+        number for number in PIPELINE_ORDER
+        if args.start_at <= number <= args.through
+    ]
+    if 67 in selected_order and 68 not in selected_order:
+        selected_order.insert(selected_order.index(67), 68)
+
+    scope = f"scripts {args.start_at:02d}–{args.through:02d}"
+    if args.start_at == 0 and args.through == 68:
+        scope += " (full pipeline)"
+
+    run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+    log_dir = LOG_ROOT / run_id
+    log_dir.mkdir(parents=True, exist_ok=True)
+    rows: list[dict[str, object]] = []
+
+    for number in selected_order:
+        script = find_script(number)
+        log_name = f"{script.stem}.log"
+        print(f"\n=== RUN {script.name} ===", flush=True)
+        return_code, elapsed = run_script(script, log_dir / log_name)
+        status = "PASS" if return_code == 0 else f"FAIL ({return_code})"
+        rows.append(
+            {"name": script.name, "status": status, "seconds": elapsed, "log": log_name}
+        )
+        print(f"=== {status}: {script.name} ({elapsed:.1f}s) ===", flush=True)
+        if return_code != 0:
+            write_report(run_id, rows, "FAIL", scope)
+            print(f"Stopped at {script.name}; see {REPORT} and {log_dir}.", file=sys.stderr)
+            return return_code
+
+    server_passed = True
+    if 67 in selected_order:
+        server_log = "69_trade_insight_server_health.log"
+        print("\n=== LOOPBACK SERVER HEALTH CHECK ===", flush=True)
+        server_passed, elapsed, result = check_local_server(log_dir / server_log)
+        rows.append(
+            {
+                "name": "69_trade_insight_server.py (health check)",
+                "status": "PASS" if server_passed else "FAIL",
+                "seconds": elapsed,
+                "log": server_log,
+            }
+        )
+        print(result, flush=True)
+
+    overall = "PASS" if server_passed else "FAIL"
+    write_report(run_id, rows, overall, scope)
+    print(f"\nOverall: {overall}")
+    print(f"Execution report: {REPORT}")
+    print(f"Per-script logs: {log_dir}")
+    return 0 if server_passed else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

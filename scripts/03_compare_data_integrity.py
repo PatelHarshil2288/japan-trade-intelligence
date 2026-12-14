@@ -5,7 +5,7 @@ import duckdb
 import json
 import time
 
-PROJECT = Path(r"D:\Japan_Trade_Intelligence")
+PROJECT = Path(__file__).resolve().parents[1]
 
 CSV_PATH = PROJECT / "data/raw/custom_1988_2020.csv"
 DB_PATH = PROJECT / "data/raw/custom_1988_2020.db"

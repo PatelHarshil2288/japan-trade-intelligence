@@ -1,8 +1,8 @@
 ﻿from pathlib import Path
 import pandas as pd
 
-ROOT = Path(r"D:\Japan_Trade_Intelligence\data\processed\aggregated")
-REPORTS = Path(r"D:\Japan_Trade_Intelligence\reports")
+ROOT = Path(__file__).resolve().parents[1] / "data" / "processed" / "aggregated"
+REPORTS = Path(__file__).resolve().parents[1] / "reports"
 
 p59 = pd.read_csv(ROOT / "59_semiconductor_country_aggregate_shifts.csv")
 p61 = pd.read_csv(ROOT / "61_semiconductor_hs6_contribution_matrix.csv")

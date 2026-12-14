@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 DATA = Path(
-    r"D:\Japan_Trade_Intelligence\data\processed\aggregated"
+    str(Path(__file__).resolve().parents[1] / "data" / "processed" / "aggregated")
 )
 
 classification_file = DATA / "22_hs_classification_codes.csv"

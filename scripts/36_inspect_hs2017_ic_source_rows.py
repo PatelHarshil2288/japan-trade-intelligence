@@ -7,7 +7,7 @@ import re
 # Phase 36: Inspect original HS2017 -> HS2012 IC source rows
 # ------------------------------------------------------------
 
-ROOT = Path(r"D:\Japan_Trade_Intelligence")
+ROOT = Path(__file__).resolve().parents[1]
 
 REFERENCE = ROOT / "data" / "reference" / "hs_concordance"
 AGG = ROOT / "data" / "processed" / "aggregated"

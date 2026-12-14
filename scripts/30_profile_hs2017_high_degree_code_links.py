@@ -1,7 +1,7 @@
 from pathlib import Path
 import pandas as pd
 
-ROOT = Path(r"D:\Japan_Trade_Intelligence")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed" / "aggregated"
 
 RELATIONSHIPS = DATA / "22_hs_concordance_relationships.csv"

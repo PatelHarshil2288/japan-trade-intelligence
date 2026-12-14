@@ -8,7 +8,7 @@ import numpy as np
 # Compare 2017 vs 2020 for HS6 854231, 854232, 854239
 # ============================================================
 
-ROOT = Path(r"D:\Japan_Trade_Intelligence")
+ROOT = Path(__file__).resolve().parents[1]
 AGG = ROOT / "data" / "processed" / "aggregated"
 
 INPUT_FILE = AGG / "57_semiconductor_partner_full_enriched.csv"

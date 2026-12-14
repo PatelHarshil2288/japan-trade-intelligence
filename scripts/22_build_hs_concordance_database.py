@@ -9,11 +9,11 @@ import pandas as pd
 # ============================================================
 
 BASE = Path(
-    r"D:\Japan_Trade_Intelligence\data\reference\hs_concordance"
+    str(Path(__file__).resolve().parents[1] / "data" / "reference" / "hs_concordance")
 )
 
 OUTPUT_DIR = (
-    Path(r"D:\Japan_Trade_Intelligence")
+    Path(__file__).resolve().parents[1]
     / "data" / "processed" / "aggregated"
 )
 
@@ -114,19 +114,22 @@ def inspect_mapping_workbook(config):
         raise FileNotFoundError(file)
 
     print("\nProcessing:", file.name)
+    engine = "calamine" if file.suffix.lower() == ".xls" else "openpyxl"
 
     correlation_raw = pd.read_excel(
         file,
         sheet_name=config["correlation_sheet"],
         header=None,
-        dtype=object
+        dtype=object,
+        engine=engine,
     )
 
     conversion_raw = pd.read_excel(
         file,
         sheet_name=config["conversion_sheet"],
         header=None,
-        dtype=object
+        dtype=object,
+        engine=engine,
     )
 
     correlation_rows = []
@@ -399,10 +402,16 @@ classification_df.to_csv(classification_path, index=False)
 transition_summary_df.to_csv(summary_path, index=False)
 relationship_summary.to_csv(relationship_path, index=False)
 
-degree_diagnostics = correlation_degree.merge(
+degree_diagnostics = correlation_df.merge(
+    correlation_degree,
+    on=["newer_edition", "older_edition", "newer_code"],
+    how="left",
+    validate="many_to_one",
+).merge(
     reverse_degree,
-    on=["newer_edition", "older_edition"],
-    how="left"
+    on=["newer_edition", "older_edition", "older_code"],
+    how="left",
+    validate="many_to_one",
 )
 
 degree_diagnostics.to_csv(degree_path, index=False)

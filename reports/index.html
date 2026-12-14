@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d2a">
+  <meta name="description" content="A historical data visualization of Japan's trade from 1988 through 2020, with a semiconductor drilldown for 2017–2020.">
+  <title>Japan Trade Intelligence | Project Overview</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17242d;
+      --muted: #637078;
+      --paper: #f2efe8;
+      --card: #fbfaf6;
+      --line: #d9d6ce;
+      --navy: #101d2a;
+      --blue: #315f79;
+      --red: #c04e39;
+      --gold: #c49b53;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 var(--sans); }
+    a { color: inherit; }
+    .page { width: min(1280px, calc(100% - 44px)); margin-inline: auto; }
+    .masthead { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .wordmark { display: flex; align-items: center; gap: 11px; font-size: 11px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .seal { display: grid; width: 31px; aspect-ratio: 1; place-items: center; border: 1px solid var(--red); border-radius: 50%; color: var(--red); font: 17px var(--serif); }
+    .mast-meta { color: var(--muted); font-size: 11px; letter-spacing: .11em; text-transform: uppercase; }
+    .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .46fr); align-items: center; gap: 34px; margin: 26px 0 18px; padding: clamp(30px, 6vw, 72px); overflow: hidden; border-radius: 5px; background: var(--navy); color: #f8f5ef; }
+    .hero::before { position: absolute; top: -112px; right: 5%; width: 360px; aspect-ratio: 1; border: 1px solid rgb(255 255 255 / .1); border-radius: 50%; content: ""; box-shadow: 0 0 0 24px rgb(255 255 255 / .025), 0 0 0 58px rgb(255 255 255 / .025), 0 0 0 100px rgb(255 255 255 / .02); }
+    .hero::after { position: absolute; top: 65px; right: calc(5% + 75px); width: 130px; aspect-ratio: 1; border-radius: 50%; background: var(--red); content: ""; opacity: .95; }
+    .hero-copy, .hero-stamp { position: relative; z-index: 1; }
+    .eyebrow { margin: 0 0 14px; color: #e1b76c; font-size: 10px; font-weight: 750; letter-spacing: .19em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 780px; margin-bottom: 17px; font: 400 clamp(43px, 7vw, 84px)/.98 var(--serif); letter-spacing: -.055em; }
+    .hero-subtitle { max-width: 640px; margin: 0; color: #c5cdd0; font-size: clamp(15px, 1.8vw, 19px); }
+    .hero-stamp { justify-self: end; min-width: 190px; padding-left: 19px; border-left: 1px solid rgb(255 255 255 / .3); color: #c5cdd0; font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+    .hero-stamp strong { display: block; margin: 8px 0 5px; color: #f8f5ef; font: 400 33px var(--serif); letter-spacing: -.03em; text-transform: none; }
+    .hero-stamp span { font-size: 11px; letter-spacing: .03em; text-transform: none; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0 0 18px; overflow: hidden; border: 1px solid var(--line); background: var(--line); }
+    .metric { min-height: 100px; padding: 18px 21px; background: var(--card); }
+    .metric-label { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .metric-value { display: block; margin: 5px 0 1px; color: var(--ink); font: 400 clamp(24px, 3vw, 35px)/1.12 var(--serif); font-variant-numeric: tabular-nums; }
+    .metric-note { color: var(--muted); font-size: 11px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 38px 0 15px; }
+    .section-kicker { display: block; margin-bottom: 4px; color: var(--red); font-size: 10px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin-bottom: 4px; font: 400 clamp(26px, 3vw, 36px)/1.08 var(--serif); letter-spacing: -.025em; }
+    .section-description { margin: 0; color: var(--muted); font-size: 12px; }
+    .project-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+    .project-card { position: relative; display: flex; min-height: 280px; flex-direction: column; align-items: flex-start; padding: clamp(22px, 3vw, 34px); overflow: hidden; border: 1px solid var(--line); background: var(--card); text-decoration: none; transition: transform 180ms ease, box-shadow 180ms ease; }
+    .project-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgb(23 36 45 / .09); }
+    .project-card:focus-visible, .text-link:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    .project-card.primary { border-color: var(--navy); background: var(--navy); color: #f8f5ef; }
+    .card-index { display: flex; width: 100%; justify-content: space-between; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .primary .card-index { color: #aebbc1; }
+    .card-index span:last-child { color: var(--gold); }
+    .project-card h3 { max-width: 560px; margin: auto 0 9px; font: 400 clamp(28px, 3.4vw, 43px)/1.05 var(--serif); letter-spacing: -.03em; }
+    .project-card p { max-width: 560px; margin-bottom: 19px; color: var(--muted); font-size: 13px; }
+    .project-card.primary p { color: #c5cdd0; }
+    .card-cta { display: inline-flex; align-items: center; gap: 10px; color: var(--blue); font-size: 12px; font-weight: 700; }
+    .primary .card-cta { color: #e1b76c; }
+    .card-cta span { font-size: 18px; transition: transform 180ms ease; }
+    .project-card:hover .card-cta span { transform: translateX(4px); }
+    .period-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 17px; }
+    .period-chips span { padding: 5px 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 10px; }
+    .primary .period-chips span { border-color: rgb(255 255 255 / .22); color: #d2d9da; }
+    .story-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+    .story-panel { padding: clamp(21px, 3vw, 30px); border: 1px solid var(--line); background: var(--card); }
+    .story-panel h3 { margin-bottom: 12px; font: 400 23px var(--serif); }
+    .comparison-rows { display: grid; gap: 10px; }
+    .comparison-row { display: grid; grid-template-columns: 93px minmax(0, 1fr) auto; align-items: baseline; gap: 10px; padding-bottom: 9px; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .comparison-row span:first-child { color: var(--muted); }
+    .comparison-row strong { font-weight: 650; font-variant-numeric: tabular-nums; }
+    .comparison-row em { color: var(--blue); font-style: normal; font-variant-numeric: tabular-nums; }
+    .story-note { margin: 11px 0 0; color: var(--muted); font-size: 10px; }
+    .method-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .method-list li { display: grid; grid-template-columns: 95px minmax(0, 1fr); gap: 12px; font-size: 12px; }
+    .method-list strong { color: var(--red); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .method-list span { color: var(--muted); }
+    .reports { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .text-link { display: inline-flex; min-height: 38px; align-items: center; padding: 7px 11px; border: 1px solid var(--line); color: var(--blue); font-size: 11px; font-weight: 650; text-decoration: none; }
+    .text-link:hover { background: #e8eef0; }
+    .footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 42px; padding: 17px 0 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .footer a { color: var(--blue); }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 25px; }
+      .hero-stamp { justify-self: start; }
+      .project-grid, .story-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 240px; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 500px) {
+      .page { width: min(100% - 28px, 1280px); }
+      .masthead { align-items: flex-start; flex-direction: column; gap: 9px; }
+      .hero { padding: 27px 22px; }
+      .hero::before { right: -190px; }
+      .hero::after { right: 8px; width: 90px; top: 35px; }
+      .metric { min-height: 88px; padding: 13px; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .comparison-row { grid-template-columns: 82px minmax(0, 1fr); }
+      .comparison-row em { grid-column: 2; }
+      .footer { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div class="wordmark"><span class="seal" aria-hidden="true">日</span><span>Japan Trade Intelligence</span></div>
+      <div class="mast-meta">Historical archive · 1988—2020</div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A data engineering &amp; visualization project</p>
+        <h1 id="page-title">Japan, through trade.</h1>
+        <p class="hero-subtitle">Thirty-three years of imports, exports, partners, and product codes—made explorable from a 113-million-record customs archive.</p>
+      </div>
+      <div class="hero-stamp">Archive window<strong>1988—2020</strong><span>Latest observation · December 2020</span></div>
+    </section>
+
+    <section class="metrics" aria-label="Project scale and latest annual view">
+      <article class="metric"><span class="metric-label">Archive length</span><strong class="metric-value">33 years</strong><span class="metric-note">January 1988—December 2020</span></article>
+      <article class="metric"><span class="metric-label">Trade records</span><strong class="metric-value">113.6M</strong><span class="metric-note">Imports and exports reconciled</span></article>
+      <article class="metric"><span class="metric-label">2020 total trade</span><strong class="metric-value">¥136.2T</strong><span class="metric-note">Nominal yen · annual sum</span></article>
+      <article class="metric"><span class="metric-label">Retrospective signals</span><strong class="metric-value">8 months</strong><span class="metric-note">Isolation Forest review candidates</span></article>
+    </section>
+
+    <section aria-labelledby="explore-heading">
+      <div class="section-head">
+        <div><span class="section-kicker">Explore the project</span><h2 id="explore-heading">Two views into Japan’s trade</h2><p class="section-description">Start with the long arc, then open the focused semiconductor analysis.</p></div>
+      </div>
+      <div class="project-grid">
+        <a class="project-card primary" href="./japan_trade_overview_1988_2020.html">
+          <div class="card-index"><span>01 · National overview</span><span>Interactive</span></div>
+          <h3>Trade across a generation</h3>
+          <p>Explore annual flows, trade balance, partner geography, concentration, seasonality, anomaly signals, and a year-to-year comparison with downloadable partner shifts.</p>
+          <div class="period-chips"><span>1988—2020</span><span>Nominal JPY</span><span>33 annual observations</span></div>
+          <span class="card-cta">Open historical overview <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="project-card" href="./semiconductor_trade_dashboard_2017_2020.html">
+          <div class="card-index"><span>02 · Semiconductor drilldown</span><span>Interactive</span></div>
+          <h3>Three HS6 codes, two years</h3>
+          <p>Trace 2017–2020 value changes for integrated-circuit categories 854231, 854232, and 854239 by country and product contribution.</p>
+          <div class="period-chips"><span>2017 ↔ 2020</span><span>HS6 854231 · 854232 · 854239</span></div>
+          <span class="card-cta">Open semiconductor dashboard <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="read-heading">
+      <div class="section-head">
+        <div><span class="section-kicker">Read the evidence</span><h2 id="read-heading">What the archive supports</h2><p class="section-description">Values describe recorded trade. The analyses do not infer causes or future outcomes.</p></div>
+      </div>
+      <div class="story-grid">
+        <article class="story-panel">
+          <h3>1988 → 2020 · nominal annual values</h3>
+          <div class="comparison-rows" aria-label="Annual value comparison between 1988 and 2020">
+            <div class="comparison-row"><span>Exports</span><strong>¥33.9T → ¥68.4T</strong><em>+¥34.5T</em></div>
+            <div class="comparison-row"><span>Imports</span><strong>¥24.0T → ¥67.8T</strong><em>+¥43.8T</em></div>
+            <div class="comparison-row"><span>Total trade</span><strong>¥57.9T → ¥136.2T</strong><em>+¥78.3T</em></div>
+            <div class="comparison-row"><span>Balance</span><strong>+¥9.9T → +¥0.6T</strong><em>−¥9.4T</em></div>
+          </div>
+          <p class="story-note">Trade balance is exports minus imports. These amounts are nominal and are not adjusted for price changes.</p>
+        </article>
+        <article class="story-panel">
+          <h3>Methods &amp; limits</h3>
+          <ul class="method-list">
+            <li><strong>Value basis</strong><span>Source values are in JPY 1,000. Overview charts show nominal trillion yen.</span></li>
+            <li><strong>Trade basis</strong><span>Exports are FOB; imports are CIF. Export partners are final destinations; import partners are countries of origin.</span></li>
+            <li><strong>Machine learning</strong><span>An Isolation Forest ranks unusual historical monthly movements. Scores are review cues, not probabilities, forecasts, or causal explanations.</span></li>
+            <li><strong>Products</strong><span>HS editions change. Product snapshots are vintage-specific; the overview does not claim a comparable product series across all years.</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <nav class="reports" aria-label="Project documentation">
+      <a class="text-link" href="./66_semiconductor_findings_report.md">Semiconductor findings</a>
+      <a class="text-link" href="./70_trade_anomaly_model_card.md">Anomaly model card</a>
+      <a class="text-link" href="./71_project_completion_audit.md">Full project audit</a>
+      <a class="text-link" href="../README.md">Repository README</a>
+    </nav>
+
+    <footer class="footer">
+      <span>Japan Trade Intelligence · Historical, descriptive analysis</span>
+      <span>Method: <a href="https://www.customs.go.jp/toukei/sankou/howto/gaiyou_e.htm" target="_blank" rel="noreferrer">Japan Customs</a> · Boundaries: <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/" target="_blank" rel="noreferrer">Natural Earth</a></span>
+    </footer>
+  </main>
+</body>
+</html>

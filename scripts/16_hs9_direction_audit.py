@@ -3,7 +3,7 @@ from pathlib import Path
 import duckdb
 import time
 
-ROOT = Path(r"D:\Japan_Trade_Intelligence")
+ROOT = Path(__file__).resolve().parents[1]
 
 PARQUET_FILE = (
     ROOT / "data" / "processed" / "parquet" / "japan_trade.parquet"

@@ -2,7 +2,7 @@
 from pathlib import Path
 import pandas as pd
 
-ROOT = Path(r"D:\Japan_Trade_Intelligence")
+ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "processed" / "aggregated"
 
 INPUT = DATA_DIR / "52_hs2017_semiconductor_partner_trade.csv"

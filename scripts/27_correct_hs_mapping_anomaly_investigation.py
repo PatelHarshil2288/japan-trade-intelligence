@@ -2,7 +2,7 @@
 from pathlib import Path
 import pandas as pd
 
-BASE = Path(r"D:\Japan_Trade_Intelligence")
+BASE = Path(__file__).resolve().parents[1]
 DATA = BASE / "data" / "processed" / "aggregated"
 
 REL_FILE = DATA / "23_hs_mapping_degree_diagnostics_corrected.csv"
@@ -189,46 +189,28 @@ high_degree = high_degree.rename(
 # 7. Add transition context
 # ---------------------------------------------------------
 
-newer_context = (
-    rel[["newer_edition", "older_edition"]]
-    .drop_duplicates()
-)
-
+newer_context = rel[["newer_edition", "older_edition"]].drop_duplicates()
 newer_context = newer_context.rename(
-    columns={
-        "newer_edition": "edition",
-        "older_edition": "other_edition",
-    }
+    columns={"newer_edition": "edition", "older_edition": "other_edition"}
 )
+newer_context["mapping_direction"] = "newer_to_older"
 
-older_context = (
-    rel[["newer_edition", "older_edition"]]
-    .drop_duplicates()
-)
-
+older_context = rel[["newer_edition", "older_edition"]].drop_duplicates()
 older_context = older_context.rename(
-    columns={
-        "older_edition": "edition",
-        "newer_edition": "other_edition",
-    }
+    columns={"older_edition": "edition", "newer_edition": "other_edition"}
 )
+older_context["mapping_direction"] = "older_to_newer"
+
+transition_context = pd.concat(
+    [newer_context, older_context],
+    ignore_index=True,
+).drop_duplicates()
 
 high_degree = high_degree.merge(
-    newer_context.assign(
-        mapping_direction="newer_to_older"
-    ),
+    transition_context,
     on=["edition", "mapping_direction"],
     how="left",
-    validate="many_to_one"
-)
-
-high_degree = high_degree.merge(
-    older_context.assign(
-        mapping_direction="older_to_newer"
-    ),
-    on=["edition", "mapping_direction"],
-    how="left",
-    validate="many_to_one"
+    validate="many_to_one",
 )
 
 high_degree = high_degree.sort_values(

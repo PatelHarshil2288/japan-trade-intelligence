@@ -2,7 +2,7 @@
 from pathlib import Path
 import pandas as pd
 
-ROOT = Path(r"D:\Japan_Trade_Intelligence")
+ROOT = Path(__file__).resolve().parents[1]
 AGG = ROOT / "data" / "processed" / "aggregated"
 
 INPUT_FILE = AGG / "41_shared_mappings_with_hs2012_descriptions.csv"

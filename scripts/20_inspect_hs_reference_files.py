@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 BASE = Path(
-    r"D:\Japan_Trade_Intelligence\data\reference\hs_concordance"
+    str(Path(__file__).resolve().parents[1] / "data" / "reference" / "hs_concordance")
 )
 
 print("=" * 75)

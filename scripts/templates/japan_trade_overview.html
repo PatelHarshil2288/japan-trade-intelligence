@@ -183,6 +183,20 @@
     .movement-note { margin: 14px 0 0; color: var(--muted); font-size: 11px; }
     .comparison-panel { margin-top: 16px; padding: 22px; }
     .comparison-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 16px; }
+    .comparison-export-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 14px; margin-top: 10px; }
+    .comparison-export-help { margin: 0 auto 0 0; color: var(--muted); font-size: 11px; }
+    .comparison-export-button { min-height: 38px; padding: 7px 13px; border: 1px solid var(--navy); border-radius: 999px; background: transparent; color: var(--navy); cursor: pointer; font-size: 12px; }
+    .comparison-export-button:hover { background: var(--soft-blue); }
+    .comparison-export-button:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+    .comparison-export-status { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 11px; text-align: right; }
+    .comparison-csv-guide { margin-top: 8px; color: var(--muted); font-size: 11px; }
+    .comparison-csv-guide summary { width: fit-content; color: var(--navy); cursor: pointer; font-weight: 600; }
+    .comparison-csv-table-wrap { margin-top: 8px; overflow-x: auto; }
+    .comparison-csv-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .comparison-csv-table th, .comparison-csv-table td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .comparison-csv-table th { color: var(--ink); font-weight: 700; }
+    .comparison-csv-table td:first-child { min-width: 270px; color: var(--ink); }
+    .comparison-csv-table code { overflow-wrap: anywhere; }
     .comparison-select { display: grid; gap: 5px; min-width: 142px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .comparison-select select { min-height: 38px; padding: 7px 32px 7px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: 13px; letter-spacing: 0; }
     .comparison-arrow { padding-bottom: 8px; color: var(--gold); font-family: Georgia, serif; font-size: 19px; }
@@ -193,6 +207,9 @@
     .comparison-stat-change { display: block; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
     .comparison-stat-change.positive { color: var(--navy); }
     .comparison-stat-change.negative { color: var(--vermillion); }
+    .comparison-brief { margin-top: 14px; padding: 14px 16px; border-left: 2px solid var(--gold); background: #f5f1e7; }
+    .comparison-brief-title { margin: 0 0 7px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .comparison-brief-list { display: grid; gap: 5px; margin: 0; padding-left: 17px; color: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
     .comparison-partner-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 20px; }
     .comparison-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 14px; }
     .comparison-columns[hidden] { display: none; }
@@ -485,11 +502,37 @@
         <span class="comparison-arrow" aria-hidden="true">→</span>
         <label class="comparison-select" for="comparison-year-b">Later or comparison year<select id="comparison-year-b"></select></label>
       </div>
+      <div class="comparison-export-row">
+        <p id="comparison-export-help" class="comparison-export-help">CSV contains annual measures and all changed partner codes for both trade directions.</p>
+        <button id="download-comparison" class="comparison-export-button" type="button" aria-describedby="comparison-export-help">Download comparison CSV</button>
+        <p id="comparison-export-status" class="comparison-export-status" role="status" aria-live="polite"></p>
+      </div>
+      <details class="comparison-csv-guide">
+        <summary>CSV column guide</summary>
+        <div class="comparison-csv-table-wrap">
+          <table class="comparison-csv-table">
+            <thead><tr><th scope="col">Column(s)</th><th scope="col">Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><code>record_type</code>, <code>metric</code></td><td><code>annual_metric</code> rows summarize exports, imports, total trade, or balance. <code>partner_change</code> rows report one partner code and direction; the metric is <code>exports</code> or <code>imports</code>.</td></tr>
+              <tr><td><code>base_year</code>, <code>comparison_year</code></td><td>The years selected at left and right, respectively. Changes are comparison year minus base year.</td></tr>
+              <tr><td><code>archive_start_year</code>, <code>archive_end_year</code></td><td>Archive bounds: 1988 and 2020.</td></tr>
+              <tr><td><code>base_value_trillion_jpy</code>, <code>comparison_value_trillion_jpy</code>, <code>change_trillion_jpy</code></td><td>Nominal trade values and arithmetic difference in trillion yen. For partner rows, values are for that partner code and direction.</td></tr>
+              <tr><td><code>change_pct</code></td><td>Percent change against the base value. Blank when the base is zero, and for trade balance because it can be signed.</td></tr>
+              <tr><td><code>base_share_pct</code>, <code>comparison_share_pct</code>, <code>share_change_pp</code></td><td>Partner share of that direction’s total in each year and the difference in percentage points. Blank for annual metric rows.</td></tr>
+              <tr><td><code>partner_code</code>, <code>partner_name</code></td><td>Japan Customs partner code and its reference name. Blank for annual metric rows. Partner codes are classifications, not routes or causes.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
       <div class="comparison-stats" aria-label="Trade totals compared across the selected years">
         <article class="comparison-stat"><span class="comparison-stat-label">Exports</span><strong id="comparison-exports-values" class="comparison-stat-values">—</strong><span id="comparison-exports-change" class="comparison-stat-change">—</span></article>
         <article class="comparison-stat"><span class="comparison-stat-label">Imports</span><strong id="comparison-imports-values" class="comparison-stat-values">—</strong><span id="comparison-imports-change" class="comparison-stat-change">—</span></article>
         <article class="comparison-stat"><span class="comparison-stat-label">Total trade</span><strong id="comparison-total-values" class="comparison-stat-values">—</strong><span id="comparison-total-change" class="comparison-stat-change">—</span></article>
         <article class="comparison-stat"><span class="comparison-stat-label">Trade balance</span><strong id="comparison-balance-values" class="comparison-stat-values">—</strong><span id="comparison-balance-change" class="comparison-stat-change">—</span></article>
+      </div>
+      <div class="comparison-brief" aria-live="polite" aria-label="Rule-based comparison summary">
+        <h3 class="comparison-brief-title">Reading the comparison · arithmetic, not causes</h3>
+        <ul id="comparison-brief-list" class="comparison-brief-list"></ul>
       </div>
       <div class="comparison-partner-toolbar">
         <span class="control-label">Partner shifts between selected years</span>
@@ -1029,6 +1072,111 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
       };
     }
 
+    const COMPARISON_CSV_COLUMNS = [
+      "record_type", "metric", "base_year", "comparison_year", "archive_start_year", "archive_end_year",
+      "base_value_trillion_jpy", "comparison_value_trillion_jpy", "change_trillion_jpy", "change_pct",
+      "base_share_pct", "comparison_share_pct", "share_change_pp", "partner_code", "partner_name",
+    ];
+
+    function csvCell(value) {
+      if (value == null) return "";
+      let text = String(value);
+      if (typeof value === "string" && /^[\s]*[=+\-@]/.test(text)) text = `'${text}`;
+      return `"${text.replaceAll('"', '""')}"`;
+    }
+
+    function buildComparisonCsvRows() {
+      const base = annualByYear.get(comparisonYearA);
+      const comparison = annualByYear.get(comparisonYearB);
+      const rows = [COMPARISON_CSV_COLUMNS];
+      const append = values => rows.push([
+        values.recordType,
+        values.metric,
+        comparisonYearA,
+        comparisonYearB,
+        DATA.annual[0].year,
+        DATA.latestYear,
+        values.baseValue,
+        values.comparisonValue,
+        values.change,
+        values.changePct,
+        values.baseShare,
+        values.comparisonShare,
+        values.shareChange,
+        values.code,
+        values.name,
+      ]);
+
+      const totalBase = base.exports + base.imports;
+      const totalComparison = comparison.exports + comparison.imports;
+      [
+        { metric: "exports", baseValue: base.exports, comparisonValue: comparison.exports, pct: percentChange(base.exports, comparison.exports) },
+        { metric: "imports", baseValue: base.imports, comparisonValue: comparison.imports, pct: percentChange(base.imports, comparison.imports) },
+        { metric: "total_trade", baseValue: totalBase, comparisonValue: totalComparison, pct: percentChange(totalBase, totalComparison) },
+        { metric: "trade_balance", baseValue: base.balance, comparisonValue: comparison.balance, pct: null },
+      ].forEach(item => append({
+        recordType: "annual_metric",
+        metric: item.metric,
+        baseValue: item.baseValue,
+        comparisonValue: item.comparisonValue,
+        change: item.comparisonValue - item.baseValue,
+        changePct: item.pct,
+      }));
+
+      let partnerChangeCount = 0;
+      ["exports", "imports"].forEach(direction => {
+        const baseRows = DATA.partnerAnnual[String(comparisonYearA)] || [];
+        const comparisonRows = DATA.partnerAnnual[String(comparisonYearB)] || [];
+        const baseByCode = new Map(baseRows.map(row => [row.code, row]));
+        const comparisonByCode = new Map(comparisonRows.map(row => [row.code, row]));
+        const codes = new Set([...baseByCode.keys(), ...comparisonByCode.keys()]);
+        const changes = [];
+        codes.forEach(code => {
+          const baseRow = baseByCode.get(code);
+          const comparisonRow = comparisonByCode.get(code);
+          const baseValue = baseRow ? baseRow[direction] : 0;
+          const comparisonValue = comparisonRow ? comparisonRow[direction] : 0;
+          if (baseValue === comparisonValue) return;
+          const baseShare = base[direction] ? baseValue / base[direction] * 100 : 0;
+          const comparisonShare = comparison[direction] ? comparisonValue / comparison[direction] * 100 : 0;
+          changes.push({
+            code,
+            name: (comparisonRow || baseRow).name,
+            baseValue,
+            comparisonValue,
+            change: comparisonValue - baseValue,
+            changePct: percentChange(baseValue, comparisonValue),
+            baseShare,
+            comparisonShare,
+            shareChange: comparisonShare - baseShare,
+          });
+        });
+        changes.sort((a, b) => Math.abs(b.change) - Math.abs(a.change));
+        changes.forEach(item => {
+          append({ recordType: "partner_change", metric: direction, ...item });
+          partnerChangeCount += 1;
+        });
+      });
+      return { rows, partnerChangeCount };
+    }
+
+    function downloadComparisonCsv() {
+      const { rows, partnerChangeCount } = buildComparisonCsvRows();
+      const csv = rows.map(row => row.map(csvCell).join(",")).join("\r\n");
+      const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `japan_trade_comparison_${comparisonYearA}_${comparisonYearB}.csv`;
+      link.style.display = "none";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      document.getElementById("comparison-export-status").textContent =
+        `Prepared ${rows.length - 1} records: four annual measures and ${partnerChangeCount} changed partner-direction rows, for ${comparisonYearA} and ${comparisonYearB}.`;
+    }
+
     function renderComparisonMetric(metric, value, isBalance = false) {
       const valueElement = document.getElementById(`comparison-${metric}-values`);
       const changeElement = document.getElementById(`comparison-${metric}-change`);
@@ -1038,6 +1186,46 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
       changeElement.textContent = `${formatSignedT(value.change)} change${percent}`;
       changeElement.classList.toggle("positive", value.change > 0);
       changeElement.classList.toggle("negative", value.change < 0);
+    }
+
+    function formatShareChange(value) {
+      const sign = value > 0 ? "+" : value < 0 ? "−" : "";
+      return `${sign}${Math.abs(value).toFixed(1)} pp`;
+    }
+
+    function comparisonFlowSentence(label, value) {
+      const pct = value.pctChange == null ? "" : `, ${formatPct(value.pctChange)}`;
+      return `${label} changed from ${formatT(value.base)} to ${formatT(value.comparison)} (${formatSignedT(value.change)}${pct}).`;
+    }
+
+    function renderComparisonBrief(evidence, partnerChanges) {
+      const target = document.getElementById("comparison-brief-list");
+      target.replaceChildren();
+      const { base, comparison } = evidence.years;
+      const total = evidence.annual.totalTrade;
+      const totalPct = total.pctChange == null ? "" : `, ${formatPct(total.pctChange)}`;
+      const sentences = [
+        `Total trade changed from ${formatT(total.base)} in ${base} to ${formatT(total.comparison)} in ${comparison} (${formatSignedT(total.change)}${totalPct}).`,
+        comparisonFlowSentence("Exports", evidence.annual.exports),
+        comparisonFlowSentence("Imports", evidence.annual.imports),
+        `Trade balance moved from ${formatSignedT(evidence.annual.balance.base)} to ${formatSignedT(evidence.annual.balance.comparison)} (${formatSignedT(evidence.annual.balance.change)} change).`,
+      ];
+      const directionLabel = comparisonMode === "exports" ? "exports" : "imports";
+      const gain = partnerChanges.gainers[0];
+      const decline = partnerChanges.decliners[0];
+      if (gain || decline) {
+        const partnerParts = [];
+        if (gain) partnerParts.push(`${gain.name} had the largest ${directionLabel} increase (${formatSignedT(gain.change)}; share ${formatShareChange(gain.shareChangePp)})`);
+        if (decline) partnerParts.push(`${decline.name} had the largest ${directionLabel} decrease (${formatSignedT(decline.change)}; share ${formatShareChange(decline.shareChangePp)})`);
+        sentences.push(`${partnerParts.join("; ")} between ${base} and ${comparison}.`);
+      } else {
+        sentences.push(`No ${directionLabel} partner-code value changes were recorded between ${base} and ${comparison}.`);
+      }
+      sentences.forEach(sentence => {
+        const item = document.createElement("li");
+        item.textContent = sentence;
+        target.append(item);
+      });
     }
 
     function drawComparison() {
@@ -1054,6 +1242,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
       renderComparisonMetric("balance", evidence.annual.balance, true);
 
       const direction = evidence.partners[comparisonMode];
+      renderComparisonBrief(evidence, direction);
       const columns = document.getElementById("comparison-columns");
       const empty = document.getElementById("comparison-empty");
       const hasMovement = direction.gainers.length || direction.decliners.length;
@@ -1079,6 +1268,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
       });
       document.getElementById("comparison-year-a").value = String(comparisonYearA);
       document.getElementById("comparison-year-b").value = String(comparisonYearB);
+      document.getElementById("download-comparison").addEventListener("click", downloadComparisonCsv);
       document.querySelectorAll(".comparison-mode").forEach(button => {
         button.addEventListener("click", () => {
           comparisonMode = button.dataset.mode;

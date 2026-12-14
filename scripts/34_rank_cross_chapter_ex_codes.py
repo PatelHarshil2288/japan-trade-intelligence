@@ -6,7 +6,7 @@ import pandas as pd
 # Phase 34: Rank cross-chapter EX HS concordance relationships
 # ------------------------------------------------------------
 
-ROOT = Path(r"D:\Japan_Trade_Intelligence")
+ROOT = Path(__file__).resolve().parents[1]
 
 AGG = ROOT / "data" / "processed" / "aggregated"
 

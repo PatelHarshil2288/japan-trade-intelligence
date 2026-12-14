@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
-ROOT = Path(r"D:\Japan_Trade_Intelligence")
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed" / "aggregated"
 
 HEATMAP_FILE = DATA / "63_semiconductor_hs6_heatmap_data.csv"

@@ -2,7 +2,7 @@
 from pathlib import Path
 import pandas as pd
 
-BASE = Path(r"D:\Japan_Trade_Intelligence")
+BASE = Path(__file__).resolve().parents[1]
 
 DATA = BASE / "data" / "processed" / "aggregated"
 

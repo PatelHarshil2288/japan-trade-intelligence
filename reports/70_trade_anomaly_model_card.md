@@ -13,7 +13,7 @@ Flag months whose combination of year-over-year trade movements and trade-balanc
 
 ## Model and review threshold
 
-- scikit-learn version: `1.9.1`.
+- scikit-learn version: `1.10.0`.
 - Model: scikit-learn Isolation Forest, 300 trees, `random_state=42`, contamination=2%.
 - Input features are centered and scaled with `RobustScaler` before fitting.
 - The model labels the highest-scoring 2% of the full historical sample as review candidates. Scores are relative to this archive and can change if the period or threshold changes.
