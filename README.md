@@ -119,6 +119,44 @@ The published Databricks dashboard provides:
 
 Dashboard title: **Japan Trade Intelligence | 1988–2020**
 
+## Historical overview dashboard (local prototype)
+
+The repository also builds a responsive historical overview from the existing Gold aggregates:
+
+- Output: `reports/japan_trade_overview_1988_2020.html`
+- Annual exports, imports, balance, partner snapshots, monthly seasonality, and a selected-year HS6 snapshot.
+- Partner dependence over time using top-five shares and HHI, with export and import measures kept separate.
+- An interactive country map for export destinations and import origins, with logarithmic shading and mapped-value coverage disclosure for unmatched partner codes.
+- Largest year-over-year partner increases and decreases in exports or imports, shown as value and share changes.
+- A two-year comparison across any archive years, with nominal exports, imports, total trade, balance, and partner-code value/share shifts. Product categories are omitted because HS vintages change across the period.
+- An Isolation Forest highlights unusual monthly movements for retrospective review. It is not a forecast or a causal explanation.
+- A selected-year evidence brief combines annual totals, partner movements, and the Isolation Forest review signal. Its text uses fixed rules and data values; it does not claim to be a generative-AI answer.
+- An optional local AI copilot answers questions from selected-year evidence and the chosen two-year comparison summary using the OpenAI Responses API. It is disabled until an API key is set and a user submits a question.
+- Historical product snapshots are labeled by HS vintage. The dashboard does not treat raw HS6 codes as one comparable 1988–2020 series.
+- The archive ends in December 2020; the overview is not current-market data.
+
+To regenerate the overview and its anomaly signals:
+
+```powershell
+python -m pip install -r requirements-ml.txt
+python scripts/68_trade_anomaly_detection.py
+python scripts/67_build_japan_trade_overview.py
+```
+
+The model details and limitations are in `reports/70_trade_anomaly_model_card.md`. The evidence brief uses fixed rules, while the optional copilot uses a language model and returns structured source labels that the server validates against evidence supplied for the request before the dashboard links them to sections. The copilot sends selected-year aggregates and a compact summary of the selected comparison pair rather than raw trade records, keeps the API key on the local server, and sets Responses API `store` to `false`; API use may incur charges and account retention policies still apply. Country boundaries come from Natural Earth 1:50m Admin-0 data; local d3-array and d3-geo copies and their license notices are kept in `scripts/vendor/`.
+
+To run the copilot locally after building the dashboard, enter the API key securely in PowerShell and start the local server:
+
+```powershell
+$secureApiKey = Read-Host "OpenAI API key" -AsSecureString
+$env:OPENAI_API_KEY = (New-Object System.Net.NetworkCredential('', $secureApiKey)).Password
+# Optional: the default model is gpt-6-luna.
+# $env:OPENAI_MODEL = "gpt-6.2-sol"
+python scripts/69_trade_insight_server.py
+```
+
+Open `http://127.0.0.1:8765/`. The service binds to loopback only and the dashboard sends a request only after the user submits a question. No OpenAI request is made during the HTML build.
+
 ## Technology Stack
 
 - Databricks Free Edition
@@ -128,6 +166,9 @@ Dashboard title: **Japan Trade Intelligence | 1988–2020**
 - Parquet
 - Bronze–Silver–Gold Medallion Architecture
 - Databricks Dashboards
+- scikit-learn Isolation Forest for retrospective anomaly detection
+- Optional OpenAI Responses API for evidence-bounded, server-side question answering
+- Responsive standalone HTML overview generated from curated aggregates
 - Git and GitHub
 
 ## Repository
@@ -146,6 +187,7 @@ This project demonstrates practical data engineering skills in:
 - Analytical data modeling
 - Aggregation and reconciliation
 - Dashboard development
+- Applied unsupervised machine learning with documented model limits
 
 ## Notes
 

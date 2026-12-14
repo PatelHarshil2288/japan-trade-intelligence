@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1eb">
+  <title>Japan Trade Intelligence — Historical Overview</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4f1eb;
+      --surface: #fbfaf7;
+      --ink: #18232b;
+      --muted: #67747c;
+      --line: #d8d8d0;
+      --navy: #1e526d;
+      --vermillion: #bf553f;
+      --gold: #bd8b3d;
+      --soft-blue: #e5edf0;
+      --soft-red: #f2e6e0;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    button, input, select { font: inherit; }
+    .shell { max-width: 1440px; margin: 0 auto; padding: 28px clamp(18px, 4vw, 58px) 38px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 12px; letter-spacing: .13em; font-size: 11px; font-weight: 700; }
+    .brand-mark { width: 28px; height: 28px; border: 1px solid var(--vermillion); border-radius: 50%; display: grid; place-items: center; color: var(--vermillion); font-family: Georgia, serif; font-size: 15px; letter-spacing: 0; }
+    .archive-tag { color: var(--muted); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px; padding: 44px 0 32px; }
+    .eyebrow { margin: 0 0 10px; color: var(--vermillion); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, p { margin-top: 0; }
+    h1 { max-width: 760px; margin-bottom: 12px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 5vw, 64px); font-weight: 400; letter-spacing: -.035em; line-height: 1.02; }
+    .hero-copy { max-width: 620px; margin-bottom: 0; color: var(--muted); font-size: 16px; }
+    .period-stamp { min-width: 180px; padding: 14px 16px; border-left: 2px solid var(--vermillion); color: var(--muted); font-size: 12px; }
+    .period-stamp strong { display: block; margin-top: 3px; color: var(--ink); font-family: Georgia, serif; font-size: 22px; font-weight: 400; }
+    .control-row { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin: 0 0 16px; padding: 15px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .year-control { display: grid; grid-template-columns: auto minmax(180px, 440px) auto; align-items: center; gap: 16px; width: 100%; }
+    .control-label { color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .year-value { min-width: 50px; font-family: Georgia, serif; font-size: 24px; text-align: right; }
+    input[type="range"] { width: 100%; accent-color: var(--vermillion); cursor: ew-resize; }
+    .range-ends { display: flex; justify-content: space-between; margin: -11px 65px 20px 112px; color: var(--muted); font-size: 11px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0 0 22px; overflow: hidden; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); }
+    .metric { min-height: 118px; padding: 18px 20px; background: var(--surface); }
+    .metric-label { display: block; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .metric-value { display: block; margin: 7px 0 2px; font-family: Georgia, serif; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.03em; line-height: 1.1; }
+    .metric-context { color: var(--muted); font-size: 12px; }
+    .metric-value.positive { color: var(--navy); }
+    .metric-value.negative { color: var(--vermillion); }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .trend-panel { padding: 22px 22px 16px; }
+    .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+    .panel-kicker { display: block; margin-bottom: 4px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin-bottom: 4px; font-family: Georgia, "Times New Roman", serif; font-size: 25px; font-weight: 400; letter-spacing: -.02em; }
+    .panel-subtitle { margin-bottom: 0; color: var(--muted); font-size: 12px; }
+    .segmented { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; background: var(--paper); border-radius: 999px; }
+    .segmented button { min-height: 34px; padding: 6px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; }
+    .segmented button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .chart-wrap { margin-top: 14px; }
+    .chart { display: block; width: 100%; height: auto; overflow: visible; }
+    .axis-label { fill: var(--muted); font-family: inherit; font-size: 11px; }
+    .grid-line { stroke: var(--line); stroke-width: 1; }
+    .zero-line { stroke: #929b9c; stroke-width: 1.3; }
+    .export-line { fill: none; stroke: var(--navy); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .import-line { fill: none; stroke: var(--vermillion); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .balance-line { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .selected-line { stroke: #879194; stroke-width: 1; stroke-dasharray: 3 5; }
+    .point { stroke: var(--surface); stroke-width: 2; cursor: pointer; }
+    .point-export { fill: var(--navy); }
+    .point-import { fill: var(--vermillion); }
+    .point-balance { fill: var(--gold); }
+    .point:focus { outline: none; stroke: var(--ink); stroke-width: 3; }
+    .legend { display: flex; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: 12px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .swatch { display: inline-block; width: 16px; height: 3px; border-radius: 3px; }
+    .swatch-export { background: var(--navy); }
+    .swatch-import { background: var(--vermillion); }
+    .swatch-balance { background: var(--gold); }
+    .chart-caption { display: flex; justify-content: space-between; gap: 15px; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .lower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .partner-panel, .season-panel { padding: 22px; }
+    .partner-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }
+    .partner-title { margin: 0 0 12px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .partner-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .partner-row { min-width: 0; }
+    .partner-line { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; font-size: 12px; }
+    .partner-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .partner-value { flex: 0 0 auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .bar-track { height: 5px; overflow: hidden; background: #e9e8e1; border-radius: 8px; }
+    .bar-fill { height: 100%; border-radius: inherit; }
+    .bar-export { background: var(--navy); }
+    .bar-import { background: var(--vermillion); }
+    .season-chart { margin-top: 16px; }
+    .season-legend { margin-top: 4px; }
+    .partner-map-panel { margin-top: 16px; padding: 22px; }
+    .map-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 14px; }
+    .map-chart { margin-top: 8px; }
+    .map-svg { display: block; width: 100%; height: auto; }
+    .map-country { stroke: var(--surface); stroke-width: .65; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill 160ms ease; }
+    .map-country:hover, .map-country:focus { stroke: var(--ink); stroke-width: 1.25; outline: none; }
+    .map-country.selected { stroke: var(--ink); stroke-width: 1.6; }
+    .map-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 3px; color: var(--muted); font-size: 11px; }
+    .map-scale { width: min(220px, 42vw); height: 8px; border-radius: 99px; }
+    .map-scale.exports { background: linear-gradient(90deg, #e5edf0, var(--navy)); }
+    .map-scale.imports { background: linear-gradient(90deg, #f2e6e0, var(--vermillion)); }
+    .map-detail { min-height: 20px; margin: 12px 0 0; color: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .map-note { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .map-unmatched { margin-top: 8px; color: var(--muted); font-size: 11px; }
+    .map-unmatched p { margin: 8px 0 0; overflow-wrap: anywhere; }
+    .insight-panel { margin-top: 16px; padding: 22px; }
+    .insight-list { display: grid; gap: 0; margin: 15px 0 0; padding: 0; list-style: none; }
+    .insight-row { display: grid; grid-template-columns: minmax(130px, 0.28fr) minmax(0, 1fr); gap: 14px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 12px; }
+    .insight-label { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .insight-text { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .copilot-panel { margin-top: 16px; padding: 22px; }
+    .copilot-history { display: grid; gap: 9px; margin-top: 16px; }
+    .copilot-message { padding: 10px 12px; border-left: 2px solid var(--line); background: #f5f3ee; }
+    .copilot-message.user { border-left-color: var(--navy); }
+    .copilot-message.assistant { border-left-color: var(--vermillion); }
+    .copilot-message-role { display: block; margin-bottom: 3px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .copilot-message-text { margin: 0; color: var(--ink); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .copilot-sources { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .copilot-source { display: inline-flex; align-items: center; min-height: 26px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 99px; color: var(--navy); font-size: 10px; text-decoration: none; }
+    .copilot-source:hover { background: var(--surface); }
+    .copilot-source.unsupported { color: var(--muted); }
+    .copilot-prompts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    .copilot-prompt { min-height: 42px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--navy); cursor: pointer; font-size: 11px; }
+    .copilot-prompt:hover { background: var(--surface); }
+    .copilot-empty { margin: 14px 0; color: var(--muted); font-size: 12px; }
+    .copilot-form { display: grid; gap: 9px; margin-top: 16px; }
+    .copilot-form label { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .copilot-form textarea { display: block; width: 100%; min-height: 82px; resize: vertical; padding: 11px 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--ink); font: inherit; line-height: 1.45; }
+    .copilot-form textarea:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+    .copilot-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .copilot-actions button { min-height: 38px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; font-size: 12px; }
+    .copilot-actions button[type="submit"] { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+    .copilot-actions button:disabled { opacity: .55; cursor: wait; }
+    .copilot-status, .copilot-privacy { margin: 9px 0 0; color: var(--muted); font-size: 11px; }
+    .copilot-privacy { max-width: 1080px; }
+    .product-panel { margin-top: 16px; padding: 22px; }
+    .edition-tag { flex: 0 0 auto; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; }
+    .product-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 18px; }
+    .product-title { margin: 0 0 12px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .product-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .product-row { min-width: 0; }
+    .product-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; margin-bottom: 5px; }
+    .product-name { min-width: 0; font-size: 12px; }
+    .product-code { display: inline-block; margin-right: 7px; color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: .02em; }
+    .product-description { display: inline; color: var(--muted); }
+    .product-value { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .product-share { margin-left: 5px; color: #899195; font-size: 10px; }
+    .product-track { height: 5px; overflow: hidden; background: #e9e8e1; border-radius: 8px; }
+    .product-fill { height: 100%; border-radius: inherit; }
+    .product-note { margin: 16px 0 0; color: var(--muted); font-size: 11px; }
+    .concentration-panel { margin-top: 16px; padding: 22px; }
+    .concentration-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0 4px; padding: 13px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .concentration-stat-label { display: block; color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .concentration-stat-value { display: block; margin-top: 4px; font-family: Georgia, serif; font-size: 23px; font-weight: 400; font-variant-numeric: tabular-nums; }
+    .swatch-total { background: var(--gold); }
+    .concentration-note { margin: 10px 0 0; color: var(--muted); font-size: 11px; }
+    .movers-panel { margin-top: 16px; padding: 22px; }
+    .movement-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 18px; }
+    .movement-columns[hidden] { display: none; }
+    .movement-title { margin: 0 0 12px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .movement-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .movement-row { min-width: 0; }
+    .movement-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; font-size: 12px; }
+    .movement-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .movement-values { flex: 0 0 auto; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+    .movement-share { margin-left: 5px; color: #899195; font-size: 10px; }
+    .movement-track { height: 5px; overflow: hidden; background: #e9e8e1; border-radius: 8px; }
+    .movement-fill { height: 100%; border-radius: inherit; }
+    .movement-empty { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
+    .movement-note { margin: 14px 0 0; color: var(--muted); font-size: 11px; }
+    .comparison-panel { margin-top: 16px; padding: 22px; }
+    .comparison-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-top: 16px; }
+    .comparison-select { display: grid; gap: 5px; min-width: 142px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .comparison-select select { min-height: 38px; padding: 7px 32px 7px 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: 13px; letter-spacing: 0; }
+    .comparison-arrow { padding-bottom: 8px; color: var(--gold); font-family: Georgia, serif; font-size: 19px; }
+    .comparison-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: 16px; overflow: hidden; background: var(--line); border: 1px solid var(--line); border-radius: 13px; }
+    .comparison-stat { min-height: 112px; padding: 14px 16px; background: var(--paper); }
+    .comparison-stat-label { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .comparison-stat-values { display: block; margin: 7px 0 3px; font-family: Georgia, serif; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .comparison-stat-change { display: block; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+    .comparison-stat-change.positive { color: var(--navy); }
+    .comparison-stat-change.negative { color: var(--vermillion); }
+    .comparison-partner-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 20px; }
+    .comparison-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 14px; }
+    .comparison-columns[hidden] { display: none; }
+    .comparison-note { margin: 14px 0 0; color: var(--muted); font-size: 11px; }
+    .anomaly-panel { margin-top: 16px; padding: 22px; }
+    .model-tag { flex: 0 0 auto; padding: 7px 11px; border-radius: 999px; background: var(--soft-red); color: #8a3929; font-size: 11px; font-weight: 600; }
+    .model-summary { margin: 15px 0 0; padding: 12px 14px; border-left: 2px solid var(--vermillion); background: #f7f0ec; color: var(--ink); font-size: 13px; }
+    .model-summary strong { font-weight: 700; }
+    .anomaly-chart { margin-top: 14px; }
+    .signal-dot { fill: #aeb8bb; opacity: .62; }
+    .signal-dot.outlier { fill: var(--vermillion); opacity: 1; stroke: var(--surface); stroke-width: 1.5; cursor: pointer; }
+    .signal-dot.outlier:focus { outline: none; stroke: var(--ink); stroke-width: 2.5; }
+    .threshold-line { stroke: var(--vermillion); stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .signal-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .signal-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+    .signal-item:hover { background: var(--paper); }
+    .signal-rank { color: var(--vermillion); font-family: Georgia, serif; font-size: 16px; }
+    .signal-copy { min-width: 0; }
+    .signal-date { display: block; font-size: 12px; font-weight: 700; }
+    .signal-detail { display: block; overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .signal-score { color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .model-disclaimer { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
+    .model-disclaimer a { color: var(--navy); }
+    .method { margin-top: 18px; padding: 16px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .method summary { color: var(--ink); cursor: pointer; font-weight: 600; }
+    .method p { max-width: 1000px; margin: 10px 0 0; }
+    .method a { color: var(--navy); }
+    .footer { display: flex; justify-content: space-between; gap: 20px; padding-top: 16px; color: var(--muted); font-size: 10px; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; padding-top: 34px; }
+      .period-stamp { width: fit-content; }
+      .lower-grid { grid-template-columns: 1fr; }
+      .product-columns { gap: 18px; }
+      .signal-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .shell { padding-inline: 14px; }
+      .topbar { align-items: flex-start; flex-direction: column; gap: 9px; }
+      .hero { gap: 18px; }
+      .control-row { padding: 13px; }
+      .year-control { grid-template-columns: 1fr auto; gap: 8px; }
+      .control-label { grid-column: 1 / -1; }
+      .year-value { grid-column: 2; grid-row: 2; }
+      input[type="range"] { grid-column: 1; grid-row: 2; }
+      .range-ends { margin: -10px 55px 17px 12px; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .metric { min-height: 102px; padding: 14px; }
+      .trend-panel, .partner-panel, .season-panel { padding: 16px 13px; }
+      .panel-head { flex-direction: column; }
+      h2 { font-size: 22px; }
+      .partner-columns { gap: 14px; }
+      .partner-line { font-size: 11px; }
+      .product-panel { padding: 16px 13px; }
+      .concentration-panel { padding: 16px 13px; }
+      .anomaly-panel { padding: 16px 13px; }
+      .partner-map-panel { padding: 16px 13px; }
+      .insight-panel { padding: 16px 13px; }
+      .insight-row { grid-template-columns: 1fr; gap: 4px; }
+      .copilot-panel { padding: 16px 13px; }
+      .comparison-panel { padding: 16px 13px; }
+      .comparison-stats { grid-template-columns: 1fr 1fr; }
+      .comparison-stat { min-height: 100px; padding: 12px; }
+      .comparison-columns { gap: 14px; }
+      .comparison-select { min-width: 125px; }
+      .copilot-message { padding: 9px 10px; }
+      .product-columns { grid-template-columns: 1fr; gap: 20px; }
+      .product-head { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+      .product-description { display: block; margin-top: 2px; }
+      .edition-tag { align-self: flex-start; }
+      .signal-list { gap: 7px; }
+      .signal-item { grid-template-columns: auto minmax(0, 1fr) auto; padding: 8px; }
+      .concentration-stats { gap: 7px; }
+      .concentration-stat-value { font-size: 19px; }
+      .movement-columns { grid-template-columns: 1fr; gap: 20px; }
+      .movers-panel { padding: 16px 13px; }
+      .chart-caption, .footer { flex-direction: column; }
+      .axis-label { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .metric-value, .bar-fill { transition: width 180ms ease, color 180ms ease; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">日</span><span>JAPAN TRADE INTELLIGENCE</span></div>
+      <div class="archive-tag">Historical archive · 1988–2020</div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Trade overview · Japan</p>
+        <h1 id="page-title">The shape of Japan’s trade</h1>
+        <p class="hero-copy">Thirty-three years of exports, imports and the trading partners behind them. Explore the annual record and select a year to see its trade snapshot.</p>
+      </div>
+      <div class="period-stamp">LATEST OBSERVATION<strong>December 2020</strong></div>
+    </section>
+
+    <section class="control-row" aria-label="Snapshot year control">
+      <label class="year-control" for="year-slider">
+        <span class="control-label">Explore a year</span>
+        <input id="year-slider" type="range" min="1988" max="2020" step="1" value="2020" aria-describedby="year-range-label">
+        <output id="year-output" class="year-value" for="year-slider">2020</output>
+      </label>
+    </section>
+    <div id="year-range-label" class="range-ends"><span>1988</span><span>2020</span></div>
+
+    <section id="trade-summary" class="metrics" aria-label="Selected year trade summary" aria-live="polite">
+      <article class="metric"><span class="metric-label">Exports</span><strong id="exports-value" class="metric-value">—</strong><span id="exports-context" class="metric-context">Nominal JPY · selected year</span></article>
+      <article class="metric"><span class="metric-label">Imports</span><strong id="imports-value" class="metric-value">—</strong><span id="imports-context" class="metric-context">Nominal JPY · selected year</span></article>
+      <article class="metric"><span class="metric-label">Trade balance</span><strong id="balance-value" class="metric-value">—</strong><span class="metric-context">Exports minus imports</span></article>
+      <article class="metric"><span class="metric-label">Total trade · year over year</span><strong id="growth-value" class="metric-value">—</strong><span class="metric-context">Change in exports plus imports</span></article>
+    </section>
+
+    <section class="panel trend-panel" aria-labelledby="trend-title">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">01 / Long view</span>
+          <h2 id="trend-title">Trade value over time</h2>
+          <p id="trend-subtitle" class="panel-subtitle">Annual exports and imports, in trillion yen</p>
+        </div>
+        <div class="segmented" role="group" aria-label="Trend measure">
+          <button type="button" class="mode-button" data-mode="flows" aria-pressed="true">Exports &amp; imports</button>
+          <button type="button" class="mode-button" data-mode="balance" aria-pressed="false">Net balance</button>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="trend-chart" class="chart" viewBox="0 0 960 360" role="group" aria-label="Annual Japan exports, imports and trade balance from 1988 to 2020"></svg>
+      </div>
+      <div class="chart-caption">
+        <div id="trend-legend" class="legend" aria-label="Chart legend"></div>
+        <span>Select a plotted year or use the slider to update the snapshot below.</span>
+      </div>
+    </section>
+
+    <div class="lower-grid">
+      <section class="panel partner-panel" aria-labelledby="partner-heading" aria-live="polite">
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker">02 / Partner snapshot · <span id="partner-year">2020</span></span>
+            <h2 id="partner-heading">Who trades with Japan?</h2>
+            <p class="panel-subtitle">Largest destinations for exports and origins for imports</p>
+          </div>
+        </div>
+        <div class="partner-columns">
+          <div>
+            <h3 class="partner-title">Export destinations</h3>
+            <ol id="export-partners" class="partner-list" aria-label="Largest export destinations"></ol>
+          </div>
+          <div>
+            <h3 class="partner-title">Import origins</h3>
+            <ol id="import-partners" class="partner-list" aria-label="Largest import origins"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel season-panel" aria-labelledby="season-heading">
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker">03 / Seasonality</span>
+            <h2 id="season-heading">A year in trade</h2>
+            <p class="panel-subtitle">Average monthly value across 1988–2020, in trillion yen</p>
+          </div>
+        </div>
+        <div class="season-chart">
+          <svg id="seasonality-chart" class="chart" viewBox="0 0 560 245" role="img" aria-label="Average monthly exports and imports across the 1988 to 2020 period"></svg>
+        </div>
+        <div class="legend season-legend" aria-label="Seasonality legend"><span class="legend-item"><i class="swatch swatch-export"></i>Exports</span><span class="legend-item"><i class="swatch swatch-import"></i>Imports</span></div>
+      </section>
+    </div>
+
+    <section class="panel partner-map-panel" aria-labelledby="partner-map-heading" aria-live="polite">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">04 / Global partner view · <span id="map-year">2020</span></span>
+          <h2 id="partner-map-heading">The geography of Japan’s trade</h2>
+          <p class="panel-subtitle">Partner trade value by destination or origin · nominal JPY</p>
+        </div>
+      </div>
+      <div class="map-toolbar">
+        <span class="control-label">Map measure</span>
+        <div class="segmented" role="group" aria-label="Geographic partner measure">
+          <button type="button" class="map-mode" data-mode="exports" aria-pressed="true">Export destinations</button>
+          <button type="button" class="map-mode" data-mode="imports" aria-pressed="false">Import origins</button>
+        </div>
+      </div>
+      <div class="map-chart">
+        <svg id="partner-map" class="map-svg" viewBox="0 0 960 500" role="group" aria-labelledby="partner-map-heading partner-map-description">
+          <desc id="partner-map-description">World country map shaded by mapped Japan trade value. Select a country to see export and import values.</desc>
+        </svg>
+      </div>
+      <div class="map-legend" aria-label="Map color legend"><span id="map-scale-low">Lowest</span><span id="map-scale" class="map-scale exports" aria-hidden="true"></span><span id="map-scale-high">Highest</span><span>· log scale · neutral means no mapped value</span></div>
+      <p id="map-detail" class="map-detail">Select a country to inspect its mapped trade values.</p>
+      <p id="map-note" class="map-note"></p>
+      <details class="map-unmatched"><summary>Unmatched partner codes</summary><p id="map-unmatched-list"></p></details>
+    </section>
+
+    <section class="panel insight-panel" aria-labelledby="insight-heading">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">05 / Evidence brief · <span id="insight-year">2020</span></span>
+          <h2 id="insight-heading">What the data supports</h2>
+          <p class="panel-subtitle">Rule-assembled from annual totals, partner shifts, and Isolation Forest outputs · descriptive, not causal</p>
+        </div>
+      </div>
+      <ul id="insight-list" class="insight-list" aria-live="polite"></ul>
+    </section>
+
+    <section class="panel copilot-panel" aria-labelledby="copilot-heading">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">06 / Generative AI · local API</span>
+          <h2 id="copilot-heading">Ask the trade archive</h2>
+          <p class="panel-subtitle">Answers use the selected year and selected period comparison, with source labels · OpenAI Responses API · GPT-6 Luna by default · each question may incur API charges</p>
+        </div>
+      </div>
+      <p id="copilot-empty" class="copilot-empty">Choose a question starter or write your own. Starters fill the question field; they do not submit it.</p>
+      <div id="copilot-prompts" class="copilot-prompts" role="group" aria-label="Suggested trade archive questions"></div>
+      <div id="copilot-history" class="copilot-history" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <form id="copilot-form" class="copilot-form">
+        <label for="copilot-question">Question · <span id="copilot-year">2020</span></label>
+        <textarea id="copilot-question" maxlength="1200" rows="3" placeholder="Ask a question about this year’s trade evidence…"></textarea>
+        <div class="copilot-actions">
+          <button id="copilot-submit" type="submit" disabled>Ask the archive</button>
+          <button id="copilot-clear" type="button">Clear chat</button>
+        </div>
+      </form>
+      <p id="copilot-status" class="copilot-status" aria-live="polite">Checking local copilot…</p>
+      <details class="copilot-privacy">
+        <summary>What is sent when I ask?</summary>
+        <p>Your question, up to six recent chat messages, selected-year aggregates, and the selected two-year comparison summary are sent through the local Python server to the OpenAI API. Raw trade records and map geometry are not sent. The API key stays in the server environment. The server requires source labels to match evidence sections supplied for that request. Requests set <code>store: false</code>; account abuse-monitoring and retention policies may still apply. API use may incur charges.</p>
+      </details>
+    </section>
+
+    <section class="panel concentration-panel" aria-labelledby="concentration-heading">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">07 / Partner exposure · <span id="concentration-year">2020</span></span>
+          <h2 id="concentration-heading">How concentrated is partner trade?</h2>
+          <p id="concentration-subtitle" class="panel-subtitle">Share of exports and imports accounted for by the five largest partner codes</p>
+        </div>
+        <div class="segmented" role="group" aria-label="Partner concentration measure">
+          <button type="button" class="concentration-mode" data-mode="share" aria-pressed="true">Top-five share</button>
+          <button type="button" class="concentration-mode" data-mode="hhi" aria-pressed="false">HHI</button>
+        </div>
+      </div>
+      <div class="concentration-stats" aria-live="polite">
+        <div><span id="concentration-export-label" class="concentration-stat-label">Top-five export share</span><strong id="concentration-export-value" class="concentration-stat-value">—</strong></div>
+        <div><span id="concentration-import-label" class="concentration-stat-label">Top-five import share</span><strong id="concentration-import-value" class="concentration-stat-value">—</strong></div>
+        <div><span class="concentration-stat-label">Active partner codes</span><strong id="concentration-partners-value" class="concentration-stat-value">—</strong></div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="concentration-chart" class="chart" viewBox="0 0 960 320" role="group" aria-label="Annual partner concentration from 1988 to 2020"></svg>
+      </div>
+      <div id="concentration-legend" class="legend" aria-label="Partner concentration chart legend"></div>
+      <p id="concentration-note" class="concentration-note">Higher values indicate more trade concentrated among a few partner codes; this is an exposure measure, not a risk grade.</p>
+    </section>
+
+    <section class="panel movers-panel" aria-labelledby="movers-heading" aria-live="polite">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">08 / Year-over-year shifts · <span id="movement-year">2020</span></span>
+          <h2 id="movers-heading">Where did trade shift?</h2>
+          <p id="movement-subtitle" class="panel-subtitle">Largest partner value changes against the previous year</p>
+        </div>
+        <div class="segmented" role="group" aria-label="Trade direction for partner changes">
+          <button type="button" class="movement-mode" data-mode="exports" aria-pressed="true">Exports</button>
+          <button type="button" class="movement-mode" data-mode="imports" aria-pressed="false">Imports</button>
+        </div>
+      </div>
+      <div id="movement-columns" class="movement-columns">
+        <div><h3 class="movement-title">Largest increases</h3><ol id="movement-gainers" class="movement-list" aria-label="Partners with largest increases"></ol></div>
+        <div><h3 class="movement-title">Largest decreases</h3><ol id="movement-decliners" class="movement-list" aria-label="Partners with largest decreases"></ol></div>
+      </div>
+      <p id="movement-empty" class="movement-empty" hidden></p>
+      <p class="movement-note">Partner-code value differences are arithmetic contributions to the total change. They describe where values shifted, not why. Shares are shown as percentage-point changes.</p>
+    </section>
+
+    <section class="panel comparison-panel" aria-labelledby="comparison-heading" aria-live="polite">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">09 / Period comparison · <span id="comparison-period">1988 → 2020</span> · nominal JPY</span>
+          <h2 id="comparison-heading">Two points in Japan’s trade history</h2>
+          <p class="panel-subtitle">Compare any two archive years. Amounts are nominal and are not adjusted for inflation.</p>
+        </div>
+      </div>
+      <div class="comparison-controls" aria-label="Choose comparison years">
+        <label class="comparison-select" for="comparison-year-a">Earlier or base year<select id="comparison-year-a"></select></label>
+        <span class="comparison-arrow" aria-hidden="true">→</span>
+        <label class="comparison-select" for="comparison-year-b">Later or comparison year<select id="comparison-year-b"></select></label>
+      </div>
+      <div class="comparison-stats" aria-label="Trade totals compared across the selected years">
+        <article class="comparison-stat"><span class="comparison-stat-label">Exports</span><strong id="comparison-exports-values" class="comparison-stat-values">—</strong><span id="comparison-exports-change" class="comparison-stat-change">—</span></article>
+        <article class="comparison-stat"><span class="comparison-stat-label">Imports</span><strong id="comparison-imports-values" class="comparison-stat-values">—</strong><span id="comparison-imports-change" class="comparison-stat-change">—</span></article>
+        <article class="comparison-stat"><span class="comparison-stat-label">Total trade</span><strong id="comparison-total-values" class="comparison-stat-values">—</strong><span id="comparison-total-change" class="comparison-stat-change">—</span></article>
+        <article class="comparison-stat"><span class="comparison-stat-label">Trade balance</span><strong id="comparison-balance-values" class="comparison-stat-values">—</strong><span id="comparison-balance-change" class="comparison-stat-change">—</span></article>
+      </div>
+      <div class="comparison-partner-toolbar">
+        <span class="control-label">Partner shifts between selected years</span>
+        <div class="segmented" role="group" aria-label="Trade direction for comparison partner shifts">
+          <button type="button" class="comparison-mode" data-mode="exports" aria-pressed="true">Exports</button>
+          <button type="button" class="comparison-mode" data-mode="imports" aria-pressed="false">Imports</button>
+        </div>
+      </div>
+      <div id="comparison-columns" class="comparison-columns">
+        <div><h3 id="comparison-gainers-title" class="movement-title">Largest increases</h3><ol id="comparison-gainers" class="movement-list" aria-label="Partner codes with the largest increases across the selected years"></ol></div>
+        <div><h3 id="comparison-decliners-title" class="movement-title">Largest decreases</h3><ol id="comparison-decliners" class="movement-list" aria-label="Partner codes with the largest decreases across the selected years"></ol></div>
+      </div>
+      <p id="comparison-empty" class="movement-empty" hidden></p>
+      <p class="comparison-note">Partner-code changes are arithmetic differences, not explanations of cause. Share changes are percentage points of each year’s export or import total. HS product categories are omitted because classification vintages change over the archive. Values are nominal, not inflation-adjusted.</p>
+    </section>
+
+    <section class="panel product-panel" aria-labelledby="product-heading" aria-live="polite">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">10 / Product snapshot · <span id="product-year">2020</span></span>
+          <h2 id="product-heading">What Japan traded</h2>
+          <p class="panel-subtitle">Largest HS6 categories in the selected year, shown within ordinary merchandise trade</p>
+        </div>
+        <span id="edition-tag" class="edition-tag">HS 2017</span>
+      </div>
+      <div class="product-columns">
+        <div>
+          <h3 class="product-title">Largest export categories</h3>
+          <ol id="export-products" class="product-list" aria-label="Largest export product categories"></ol>
+        </div>
+        <div>
+          <h3 class="product-title">Largest import categories</h3>
+          <ol id="import-products" class="product-list" aria-label="Largest import product categories"></ol>
+        </div>
+      </div>
+      <p id="product-note" class="product-note">Each snapshot uses codes from its year’s HS vintage; rankings are not a cross-year product comparison.</p>
+    </section>
+
+    <section class="panel anomaly-panel" aria-labelledby="anomaly-heading">
+      <div class="panel-head">
+        <div>
+          <span class="panel-kicker">11 / Model-assisted history scan</span>
+          <h2 id="anomaly-heading">Months that stand out</h2>
+          <p class="panel-subtitle">Isolation Forest ranked unusual combinations of year-over-year trade movements and balance behavior</p>
+        </div>
+        <span class="model-tag">Unsupervised ML · historical review</span>
+      </div>
+      <p id="model-signal-summary" class="model-summary" aria-live="polite"></p>
+      <div class="anomaly-chart">
+        <svg id="anomaly-chart" class="chart" viewBox="0 0 960 300" role="group" aria-label="Monthly anomaly score percentile from 1989 through 2020. Highlighted observations are the highest-ranked two percent of the archived sample."></svg>
+      </div>
+      <div class="chart-caption"><span>Score percentile within the archive · the dashed line marks the top 2% review threshold</span><span>Click a flagged month to inspect that year above.</span></div>
+      <ol id="signal-list" class="signal-list" aria-label="Highest-ranked anomaly review candidates"></ol>
+      <p class="model-disclaimer">Scores are relative ranks, not probabilities. This retrospective scan identifies unusual months; it does not forecast trade or explain causes. <a href="70_trade_anomaly_model_card.md">Model card and limits</a>.</p>
+    </section>
+
+    <details class="method">
+      <summary>Definitions, source and historical limits</summary>
+      <p>Values are nominal yen. The source unit is JPY 1,000, rounded down; charts convert to trillion yen. Exports are FOB and imports are CIF. Partner means final destination for exports and country of origin for imports. Annual totals include all records, including the three special customs codes identified in the project’s annual analysis. Product trends are held for a separate HS concordance review. The archive ends in December 2020 and is not a current-market view.</p>
+      <p>Source definitions: <a href="https://www.customs.go.jp/toukei/sankou/howto/gaiyou_e.htm" target="_blank" rel="noreferrer">Japan Customs trade-statistics methodology</a> · <a href="https://www.customs.go.jp/toukei/sankou/howto/faq.htm" target="_blank" rel="noreferrer">Japan Customs FAQ</a>.</p>
+      <p>Country boundaries: <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/" target="_blank" rel="noreferrer">Natural Earth 1:50m Admin-0 countries</a>. Its default boundary depiction is de facto, so this map is an analytical overview, not a legal boundary reference. Partner codes are linked through the repository country-code reference, normalized name matches, and an explicit alias list. Unmatched codes are excluded from the map and included in the coverage note. Map colors use a logarithmic scale.</p>
+      <details><summary>Bundled map-library licenses</summary>
+        <p>d3-array v3.2.4 and d3-geo v3.1.1 are bundled locally.</p>
+        <pre>Copyright 2010-2023 Mike Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+Copyright 2010-2024 Mike Bostock
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+This license applies to GeographicLib, versions 1.12 and later.
+
+Copyright 2008-2012 Charles Karney
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the &quot;Software&quot;), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
+      </details>
+    </details>
+    <footer class="footer"><span>Japan Trade Intelligence · Historical overview</span><span>Source archive: Jan 1988 – Dec 2020 · Values in nominal JPY trillion</span></footer>
+  </main>
+
+  <script>/*__D3_ARRAY__*/</script>
+  <script>/*__D3_GEO__*/</script>
+  <script>
+    const DATA = /*__TRADE_OVERVIEW_DATA__*/;
+    const annualByYear = new Map(DATA.annual.map(row => [row.year, row]));
+    const slider = document.getElementById("year-slider");
+    let selectedYear = DATA.latestYear;
+    let trendMode = "flows";
+    let concentrationMode = "share";
+    let movementMode = "exports";
+    let comparisonMode = "exports";
+    let comparisonYearA = DATA.annual[0].year;
+    let comparisonYearB = DATA.latestYear;
+    let mapMode = "exports";
+    let selectedMapIso = null;
+    let partnerMapInitialized = false;
+    let copilotMessages = [];
+    let copilotPendingQuestion = null;
+    let copilotBusy = false;
+    let copilotApiReady = false;
+    let copilotRequestId = 0;
+    let copilotAbortController = null;
+    const COPILOT_HISTORY_LIMIT = 6;
+    const mapPaths = new Map();
+
+    const formatT = value => `¥${Number(value).toFixed(1)}T`;
+    const formatSignedT = value => `${value > 0 ? "+" : value < 0 ? "−" : ""}¥${Math.abs(value).toFixed(1)}T`;
+    const formatPct = value => value == null ? "—" : `${value > 0 ? "+" : ""}${Number(value).toFixed(1)}%`;
+    const number = value => Number(value).toLocaleString("en-US", { maximumFractionDigits: 1 });
+    const comparisonDelta = (base, comparison) => comparison - base;
+    const percentChange = (base, comparison) => base === 0 ? null : (comparison - base) / Math.abs(base) * 100;
+    const svgEl = (tag, attrs = {}, text = "") => {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+      if (text) node.textContent = text;
+      return node;
+    };
+
+    function niceStep(raw) {
+      if (!Number.isFinite(raw) || raw <= 0) return 1;
+      const power = Math.pow(10, Math.floor(Math.log10(raw)));
+      const fraction = raw / power;
+      const nice = fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 2.5 ? 2.5 : fraction <= 5 ? 5 : 10;
+      return nice * power;
+    }
+
+    function setSelectedYear(year) {
+      const nextYear = Math.max(Number(slider.min), Math.min(Number(slider.max), Number(year)));
+      if (nextYear !== selectedYear) clearCopilotHistory(`Year changed to ${nextYear}; start a new question for this year.`);
+      selectedYear = nextYear;
+      slider.value = String(selectedYear);
+      document.getElementById("year-output").value = String(selectedYear);
+      document.getElementById("copilot-year").textContent = String(selectedYear);
+      const snapshot = annualByYear.get(selectedYear);
+      if (!snapshot) return;
+
+      document.getElementById("exports-value").textContent = formatT(snapshot.exports);
+      document.getElementById("imports-value").textContent = formatT(snapshot.imports);
+      const balanceEl = document.getElementById("balance-value");
+      balanceEl.textContent = formatSignedT(snapshot.balance);
+      balanceEl.classList.toggle("positive", snapshot.balance >= 0);
+      balanceEl.classList.toggle("negative", snapshot.balance < 0);
+      document.getElementById("growth-value").textContent = formatPct(snapshot.totalGrowth);
+      document.getElementById("partner-year").textContent = String(selectedYear);
+      renderPartnerList("export-partners", DATA.partners[String(selectedYear)].exports, "export");
+      renderPartnerList("import-partners", DATA.partners[String(selectedYear)].imports, "import");
+      document.getElementById("product-year").textContent = String(selectedYear);
+      const products = DATA.products[String(selectedYear)];
+      document.getElementById("edition-tag").textContent = products.edition;
+      renderProductList("export-products", products.exports, "export");
+      renderProductList("import-products", products.imports, "import");
+      document.getElementById("product-note").textContent = products.descriptionsAvailable
+        ? `Snapshot for ${selectedYear} using ${products.edition} product descriptions. Product totals exclude the three special customs codes. Rankings are not a cross-year product comparison.`
+        : `Snapshot for ${selectedYear}. Product codes are shown as recorded because this repository does not contain a matching HS description reference for this vintage. Product totals exclude the three special customs codes.`;
+      drawTrend();
+      drawPartnerMap();
+      drawConcentration();
+      renderMovements();
+    }
+
+    function mapValueColor(value, maxValue) {
+      const low = mapMode === "exports" ? [229, 237, 240] : [242, 230, 224];
+      const high = mapMode === "exports" ? [30, 82, 109] : [191, 85, 63];
+      const fraction = maxValue > 0 ? Math.log1p(value) / Math.log1p(maxValue) : 0;
+      const t = 0.18 + fraction * 0.82;
+      const channels = low.map((channel, index) => Math.round(channel + (high[index] - channel) * t));
+      return `rgb(${channels.join(",")})`;
+    }
+
+    function updateMapDetail() {
+      if (!selectedMapIso) return;
+      const feature = DATA.mapFeatures.find(row => row.id === selectedMapIso);
+      const values = DATA.mapValues[String(selectedYear)];
+      const exports = values.exports[selectedMapIso] || 0;
+      const imports = values.imports[selectedMapIso] || 0;
+      document.getElementById("map-detail").textContent = `${feature.properties.name} · exports ${formatT(exports)} · imports ${formatT(imports)}. Map shading shows ${mapMode === "exports" ? "export destinations" : "import origins"}.`;
+    }
+
+    function drawPartnerMap() {
+      const svg = document.getElementById("partner-map");
+      const snapshot = DATA.mapValues[String(selectedYear)];
+      const series = snapshot[mapMode];
+      const values = Object.values(series).filter(value => value > 0);
+      const maxValue = Math.max(...values, 0);
+      document.getElementById("map-year").textContent = String(selectedYear);
+      document.getElementById("map-scale").className = `map-scale ${mapMode}`;
+      document.getElementById("map-scale-low").textContent = values.length ? formatT(Math.min(...values)) : "No values";
+      document.getElementById("map-scale-high").textContent = values.length ? formatT(maxValue) : "No values";
+      const coverage = mapMode === "exports" ? snapshot.exportCoveragePct : snapshot.importCoveragePct;
+      const direction = mapMode === "exports" ? "export value" : "import value";
+      const directionCodeCount = snapshot.mappedPartnerCodes[mapMode];
+      document.getElementById("map-note").textContent = `Mapped coverage: ${coverage.toFixed(1)}% of annual ${direction}; ${directionCodeCount} mapped partner codes with positive ${direction} are shaded. ${DATA.unmappedPartnerCodeCount} of ${DATA.partnerCodeCount} archive partner codes lack a country-geometry match and are excluded from the map.`;
+      document.getElementById("map-unmatched-list").textContent = DATA.unmappedPartnerCodes.map(row => `${row.code}: ${row.name}`).join(" · ");
+
+      if (!partnerMapInitialized) {
+        const W = 960, H = 500;
+        const collection = { type: "FeatureCollection", features: DATA.mapFeatures };
+        const projection = d3.geoNaturalEarth1().fitSize([W - 18, H - 20], collection);
+        const path = d3.geoPath(projection);
+        DATA.mapFeatures.forEach(feature => {
+          const country = svgEl("path", {
+            class: "map-country",
+            d: path(feature),
+            "data-iso3": feature.id,
+            tabindex: "0",
+            role: "button",
+            "aria-label": `${feature.properties.name}, select to inspect trade values`
+          });
+          country.addEventListener("click", () => {
+            if (selectedMapIso !== feature.id) clearCopilotHistory(`Selected country changed to ${feature.properties.name}; start a new question for this selection.`);
+            selectedMapIso = feature.id;
+            updateMapDetail();
+            drawPartnerMap();
+          });
+          country.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              if (selectedMapIso !== feature.id) clearCopilotHistory(`Selected country changed to ${feature.properties.name}; start a new question for this selection.`);
+              selectedMapIso = feature.id;
+              updateMapDetail();
+              drawPartnerMap();
+            }
+          });
+          country.append(svgEl("title"));
+          svg.append(country);
+          mapPaths.set(feature.id, country);
+        });
+        partnerMapInitialized = true;
+      }
+
+      DATA.mapFeatures.forEach(feature => {
+        const country = mapPaths.get(feature.id);
+        const exportValue = snapshot.exports[feature.id] || 0;
+        const importValue = snapshot.imports[feature.id] || 0;
+        const activeValue = series[feature.id] || 0;
+        const detail = `${feature.properties.name} · ${mapMode === "exports" ? "exports" : "imports"} ${formatT(activeValue)} · both directions: exports ${formatT(exportValue)}, imports ${formatT(importValue)}`;
+        country.setAttribute("class", `map-country${feature.id === selectedMapIso ? " selected" : ""}`);
+        country.setAttribute("fill", activeValue > 0 ? mapValueColor(activeValue, maxValue) : "#e9e8e1");
+        country.setAttribute("aria-label", `${detail}; select for details`);
+        country.querySelector("title").textContent = detail;
+      });
+      updateMapDetail();
+      renderInsightBrief();
+      renderCopilotPrompts();
+    }
+
+    function renderPartnerList(elementId, partners, direction) {
+      const target = document.getElementById(elementId);
+      target.replaceChildren();
+      const maxValue = Math.max(...partners.map(row => row.value), 1);
+      partners.slice(0, 6).forEach((row, index) => {
+        const item = document.createElement("li");
+        item.className = "partner-row";
+        const line = document.createElement("div");
+        line.className = "partner-line";
+        const name = document.createElement("span");
+        name.className = "partner-name";
+        name.textContent = `${index + 1}. ${row.name}`;
+        name.title = `${row.name} · code ${row.code}`;
+        const value = document.createElement("span");
+        value.className = "partner-value";
+        value.textContent = formatT(row.value);
+        line.append(name, value);
+        const track = document.createElement("div");
+        track.className = "bar-track";
+        track.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("div");
+        fill.className = `bar-fill bar-${direction}`;
+        fill.style.width = `${Math.max(2, row.value / maxValue * 100)}%`;
+        track.append(fill);
+        item.append(line, track);
+        target.append(item);
+      });
+    }
+
+    function drawConcentration() {
+      const stats = DATA.concentration[String(selectedYear)];
+      const exportLabel = document.getElementById("concentration-export-label");
+      const importLabel = document.getElementById("concentration-import-label");
+      const exportValue = document.getElementById("concentration-export-value");
+      const importValue = document.getElementById("concentration-import-value");
+      const subtitle = document.getElementById("concentration-subtitle");
+      const note = document.getElementById("concentration-note");
+      document.getElementById("concentration-year").textContent = String(selectedYear);
+      document.getElementById("concentration-partners-value").textContent = number(stats.partnerCount);
+
+      let sourceRows, series, yMax, yTicks;
+      if (concentrationMode === "share") {
+        exportLabel.textContent = "Top-five export share";
+        importLabel.textContent = "Top-five import share";
+        exportValue.textContent = `${stats.top5Exports.toFixed(1)}%`;
+        importValue.textContent = `${stats.top5Imports.toFixed(1)}%`;
+        subtitle.textContent = "Share of exports and imports accounted for by the five largest partner codes";
+        note.textContent = "The top-five share is calculated separately for exports and imports. Higher values mean more of that direction’s trade is concentrated in five partner codes.";
+        sourceRows = DATA.annual.map(row => DATA.concentration[String(row.year)]);
+        series = [
+          { key: "top5Exports", label: "Top-five export share", className: "export-line", pointClass: "point-export", colorClass: "swatch-export", format: value => `${value.toFixed(1)}%` },
+          { key: "top5Imports", label: "Top-five import share", className: "import-line", pointClass: "point-import", colorClass: "swatch-import", format: value => `${value.toFixed(1)}%` },
+        ];
+        yMax = 100;
+        yTicks = [0, 25, 50, 75, 100];
+        document.getElementById("concentration-legend").innerHTML = '<span class="legend-item"><i class="swatch swatch-export"></i>Top-five export share</span><span class="legend-item"><i class="swatch swatch-import"></i>Top-five import share</span>';
+      } else {
+        const hhiSnapshot = DATA.hhi[String(selectedYear)];
+        exportLabel.textContent = "Export HHI";
+        importLabel.textContent = "Import HHI";
+        exportValue.textContent = number(hhiSnapshot.exports);
+        importValue.textContent = number(hhiSnapshot.imports);
+        subtitle.textContent = "Herfindahl–Hirschman Index across partner codes · sum of squared shares × 10,000";
+        note.textContent = "Higher HHI means more of that trade direction is concentrated among fewer partner codes. HHI is an exposure measure, not a risk grade.";
+        sourceRows = DATA.annual.map(row => DATA.hhi[String(row.year)]);
+        series = [
+          { key: "total", label: "Total-trade HHI", className: "balance-line", pointClass: "point-balance", colorClass: "swatch-total", format: value => number(value) },
+          { key: "exports", label: "Export HHI", className: "export-line", pointClass: "point-export", colorClass: "swatch-export", format: value => number(value) },
+          { key: "imports", label: "Import HHI", className: "import-line", pointClass: "point-import", colorClass: "swatch-import", format: value => number(value) },
+        ];
+        const rawMax = Math.max(...sourceRows.flatMap(row => [row.total, row.exports, row.imports]));
+        const step = niceStep(rawMax / 4);
+        yMax = Math.ceil(rawMax / step) * step;
+        yTicks = Array.from({ length: 5 }, (_, index) => index * yMax / 4);
+        document.getElementById("concentration-legend").innerHTML = '<span class="legend-item"><i class="swatch swatch-total"></i>Total trade</span><span class="legend-item"><i class="swatch swatch-export"></i>Exports</span><span class="legend-item"><i class="swatch swatch-import"></i>Imports</span>';
+      }
+
+      const svg = document.getElementById("concentration-chart");
+      const W = 960, H = 320, left = 72, right = 18, top = 16, bottom = 42;
+      const plotW = W - left - right, plotH = H - top - bottom;
+      const y = value => top + (yMax - value) / yMax * plotH;
+      const x = year => left + (year - DATA.annual[0].year) / (DATA.annual.at(-1).year - DATA.annual[0].year) * plotW;
+      svg.innerHTML = "";
+      yTicks.forEach(tick => {
+        const yy = y(tick);
+        svg.append(svgEl("line", { x1: left, x2: W - right, y1: yy, y2: yy, class: "grid-line" }));
+        const label = concentrationMode === "share" ? `${tick}%` : number(tick);
+        svg.append(svgEl("text", { x: left - 11, y: yy + 4, "text-anchor": "end", class: "axis-label" }, label));
+      });
+      const yearTicks = DATA.annual.map(row => row.year).filter(year => year === 1988 || year === 2020 || year % 5 === 0);
+      yearTicks.forEach(year => svg.append(svgEl("text", { x: x(year), y: H - 13, "text-anchor": "middle", class: "axis-label" }, String(year))));
+      svg.append(svgEl("line", { x1: x(selectedYear), x2: x(selectedYear), y1: top, y2: H - bottom, class: "selected-line" }));
+
+      series.forEach(item => {
+        const d = sourceRows.map((row, index) => `${index ? "L" : "M"}${x(row.year).toFixed(1)},${y(row[item.key]).toFixed(1)}`).join(" ");
+        svg.append(svgEl("path", { d, class: item.className }));
+        sourceRows.forEach(row => {
+          const point = svgEl("circle", { cx: x(row.year), cy: y(row[item.key]), r: row.year === selectedYear ? 4.8 : 2.8, class: `point ${item.pointClass}`, tabindex: "0", role: "button", "data-year": row.year, "aria-label": `${row.year} ${item.label}: ${item.format(row[item.key])}` });
+          point.append(svgEl("title", {}, `${row.year} · ${item.label}: ${item.format(row[item.key])}`));
+          point.addEventListener("click", () => setSelectedYear(row.year));
+          point.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              setSelectedYear(row.year);
+            }
+          });
+          svg.append(point);
+        });
+      });
+    }
+
+    function renderProductList(elementId, products, direction) {
+      const target = document.getElementById(elementId);
+      target.replaceChildren();
+      const maxValue = Math.max(...products.map(row => row.value), 1);
+      products.slice(0, 6).forEach(row => {
+        const item = document.createElement("li");
+        item.className = "product-row";
+        const head = document.createElement("div");
+        head.className = "product-head";
+        const name = document.createElement("div");
+        name.className = "product-name";
+        const code = document.createElement("span");
+        code.className = "product-code";
+        code.textContent = row.code;
+        const description = document.createElement("span");
+        description.className = "product-description";
+        description.textContent = row.description || "Description not available for this code vintage";
+        name.append(code, description);
+        const value = document.createElement("span");
+        value.className = "product-value";
+        value.textContent = formatT(row.value);
+        const share = document.createElement("span");
+        share.className = "product-share";
+        share.textContent = `${Number(row.share).toFixed(1)}%`;
+        value.append(share);
+        head.append(name, value);
+        const track = document.createElement("div");
+        track.className = "product-track";
+        track.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("div");
+        fill.className = `product-fill bar-${direction}`;
+        fill.style.width = `${Math.max(2, row.value / maxValue * 100)}%`;
+        track.append(fill);
+        item.append(head, track);
+        target.append(item);
+      });
+    }
+
+    function renderMovements() {
+      document.getElementById("movement-year").textContent = String(selectedYear);
+      const change = DATA.partnerMovers[String(selectedYear)];
+      const columns = document.getElementById("movement-columns");
+      const empty = document.getElementById("movement-empty");
+      if (!change) {
+        columns.hidden = true;
+        empty.hidden = false;
+        empty.textContent = `A prior-year baseline is not available for ${selectedYear}.`;
+        document.getElementById("movement-subtitle").textContent = "Year-over-year partner changes are unavailable for the first year in the archive";
+        return;
+      }
+      columns.hidden = false;
+      empty.hidden = true;
+      const direction = change[movementMode];
+      const directionLabel = movementMode === "exports" ? "exports" : "imports";
+      document.getElementById("movement-subtitle").textContent = `Largest partner ${directionLabel} value changes, ${selectedYear} vs ${change.previousYear}, in trillion yen`;
+      renderMovementList("movement-gainers", direction.gainers, movementMode);
+      renderMovementList("movement-decliners", direction.decliners, movementMode);
+    }
+
+    function renderMovementList(elementId, rows, mode) {
+      const target = document.getElementById(elementId);
+      target.replaceChildren();
+      const maxValue = Math.max(...rows.map(row => Math.abs(row.change)), 1);
+      rows.forEach(row => {
+        const item = document.createElement("li");
+        item.className = "movement-row";
+        const head = document.createElement("div");
+        head.className = "movement-head";
+        const name = document.createElement("span");
+        name.className = "movement-name";
+        name.textContent = row.name;
+        name.title = `${row.name} · code ${row.code}`;
+        const value = document.createElement("span");
+        value.className = "movement-values";
+        value.textContent = formatSignedT(row.change);
+        const share = document.createElement("span");
+        share.className = "movement-share";
+        share.textContent = `${row.shareChangePp > 0 ? "+" : ""}${row.shareChangePp.toFixed(1)} pp`;
+        value.append(share);
+        head.append(name, value);
+        const track = document.createElement("div");
+        track.className = "movement-track";
+        track.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("div");
+        fill.className = `movement-fill bar-${mode === "exports" ? "export" : "import"}`;
+        fill.style.width = `${Math.max(2, Math.abs(row.change) / maxValue * 100)}%`;
+        track.append(fill);
+        item.append(head, track);
+        target.append(item);
+      });
+    }
+
+    function getComparisonEvidence() {
+      const baseAnnual = annualByYear.get(comparisonYearA);
+      const comparisonAnnual = annualByYear.get(comparisonYearB);
+      const baseRows = DATA.partnerAnnual[String(comparisonYearA)] || [];
+      const comparisonRows = DATA.partnerAnnual[String(comparisonYearB)] || [];
+      const metricValue = (annual, metric) => metric === "totalTrade"
+        ? annual.exports + annual.imports
+        : annual[metric];
+      const annual = {};
+      ["exports", "imports", "totalTrade", "balance"].forEach(metric => {
+        const base = metricValue(baseAnnual, metric);
+        const comparison = metricValue(comparisonAnnual, metric);
+        annual[metric] = {
+          base,
+          comparison,
+          change: comparisonDelta(base, comparison),
+          pctChange: metric === "balance" ? null : percentChange(base, comparison),
+        };
+      });
+
+      const partners = {};
+      ["exports", "imports"].forEach(direction => {
+        const baseByCode = new Map(baseRows.map(row => [row.code, row]));
+        const comparisonByCode = new Map(comparisonRows.map(row => [row.code, row]));
+        const codes = new Set([...baseByCode.keys(), ...comparisonByCode.keys()]);
+        const deltaRows = [];
+        codes.forEach(code => {
+          const baseRow = baseByCode.get(code);
+          const comparisonRow = comparisonByCode.get(code);
+          const base = baseRow ? baseRow[direction] : 0;
+          const comparison = comparisonRow ? comparisonRow[direction] : 0;
+          const change = comparison - base;
+          if (change === 0) return;
+          const baseShare = baseAnnual[direction] ? base / baseAnnual[direction] * 100 : 0;
+          const comparisonShare = comparisonAnnual[direction] ? comparison / comparisonAnnual[direction] * 100 : 0;
+          deltaRows.push({
+            code,
+            name: (comparisonRow || baseRow).name,
+            change,
+            shareChangePp: comparisonShare - baseShare,
+          });
+        });
+        partners[direction] = {
+          gainers: deltaRows.filter(row => row.change > 0).sort((a, b) => b.change - a.change).slice(0, 5),
+          decliners: deltaRows.filter(row => row.change < 0).sort((a, b) => a.change - b.change).slice(0, 5),
+        };
+      });
+      return {
+        years: { base: comparisonYearA, comparison: comparisonYearB },
+        annual,
+        partners,
+      };
+    }
+
+    function renderComparisonMetric(metric, value, isBalance = false) {
+      const valueElement = document.getElementById(`comparison-${metric}-values`);
+      const changeElement = document.getElementById(`comparison-${metric}-change`);
+      const formatter = isBalance ? formatSignedT : formatT;
+      valueElement.textContent = `${formatter(value.base)} → ${formatter(value.comparison)}`;
+      const percent = value.pctChange == null ? "" : ` · ${formatPct(value.pctChange)}`;
+      changeElement.textContent = `${formatSignedT(value.change)} change${percent}`;
+      changeElement.classList.toggle("positive", value.change > 0);
+      changeElement.classList.toggle("negative", value.change < 0);
+    }
+
+    function drawComparison() {
+      const evidence = getComparisonEvidence();
+      const { base, comparison } = evidence.years;
+      document.getElementById("comparison-period").textContent = `${base} → ${comparison}`;
+      document.getElementById("comparison-exports-values").textContent = `${formatT(evidence.annual.exports.base)} → ${formatT(evidence.annual.exports.comparison)}`;
+      document.getElementById("comparison-imports-values").textContent = `${formatT(evidence.annual.imports.base)} → ${formatT(evidence.annual.imports.comparison)}`;
+      document.getElementById("comparison-total-values").textContent = `${formatT(evidence.annual.totalTrade.base)} → ${formatT(evidence.annual.totalTrade.comparison)}`;
+      document.getElementById("comparison-balance-values").textContent = `${formatSignedT(evidence.annual.balance.base)} → ${formatSignedT(evidence.annual.balance.comparison)}`;
+      renderComparisonMetric("exports", evidence.annual.exports);
+      renderComparisonMetric("imports", evidence.annual.imports);
+      renderComparisonMetric("total", evidence.annual.totalTrade);
+      renderComparisonMetric("balance", evidence.annual.balance, true);
+
+      const direction = evidence.partners[comparisonMode];
+      const columns = document.getElementById("comparison-columns");
+      const empty = document.getElementById("comparison-empty");
+      const hasMovement = direction.gainers.length || direction.decliners.length;
+      columns.hidden = !hasMovement;
+      empty.hidden = hasMovement;
+      empty.textContent = `No ${comparisonMode} partner-code values changed between ${base} and ${comparison}.`;
+      document.getElementById("comparison-gainers-title").textContent = `Largest increases · ${base} to ${comparison}`;
+      document.getElementById("comparison-decliners-title").textContent = `Largest decreases · ${base} to ${comparison}`;
+      renderMovementList("comparison-gainers", direction.gainers, comparisonMode);
+      renderMovementList("comparison-decliners", direction.decliners, comparisonMode);
+    }
+
+    function initializeComparisonControls() {
+      const years = DATA.annual.map(row => row.year);
+      ["comparison-year-a", "comparison-year-b"].forEach(id => {
+        const select = document.getElementById(id);
+        years.forEach(year => {
+          const option = document.createElement("option");
+          option.value = String(year);
+          option.textContent = String(year);
+          select.append(option);
+        });
+      });
+      document.getElementById("comparison-year-a").value = String(comparisonYearA);
+      document.getElementById("comparison-year-b").value = String(comparisonYearB);
+      document.querySelectorAll(".comparison-mode").forEach(button => {
+        button.addEventListener("click", () => {
+          comparisonMode = button.dataset.mode;
+          document.querySelectorAll(".comparison-mode").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+          drawComparison();
+        });
+      });
+      ["comparison-year-a", "comparison-year-b"].forEach(id => {
+        document.getElementById(id).addEventListener("change", event => {
+          const changedYear = Number(event.currentTarget.value);
+          if (id === "comparison-year-a") comparisonYearA = changedYear;
+          else comparisonYearB = changedYear;
+          if (comparisonYearA === comparisonYearB) {
+            if (id === "comparison-year-a") comparisonYearB = changedYear < years.at(-1) ? changedYear + 1 : changedYear - 1;
+            else comparisonYearA = changedYear > years[0] ? changedYear - 1 : changedYear + 1;
+          }
+          document.getElementById("comparison-year-a").value = String(comparisonYearA);
+          document.getElementById("comparison-year-b").value = String(comparisonYearB);
+          clearCopilotHistory(`Comparison years changed to ${comparisonYearA} and ${comparisonYearB}; start a new question for this pair.`);
+          drawComparison();
+          renderCopilotPrompts();
+        });
+      });
+    }
+
+    function drawTrend() {
+      const svg = document.getElementById("trend-chart");
+      const W = 960, H = 360, left = 72, right = 18, top = 18, bottom = 46;
+      const plotW = W - left - right, plotH = H - top - bottom;
+      const values = trendMode === "flows"
+        ? DATA.annual.flatMap(row => [row.exports, row.imports])
+        : DATA.annual.map(row => Math.abs(row.balance));
+      const rawMax = Math.max(...values, 1);
+      const step = niceStep((trendMode === "flows" ? rawMax : rawMax * 2) / 4);
+      const yMax = trendMode === "flows" ? Math.ceil(rawMax / step) * step : Math.ceil(rawMax / step) * step;
+      const yMin = trendMode === "flows" ? 0 : -yMax;
+      const yTicks = trendMode === "flows"
+        ? Array.from({ length: 5 }, (_, i) => i * yMax / 4)
+        : [-yMax, -yMax / 2, 0, yMax / 2, yMax];
+      const x = year => left + (year - DATA.annual[0].year) / (DATA.annual.at(-1).year - DATA.annual[0].year) * plotW;
+      const y = value => top + (yMax - value) / (yMax - yMin) * plotH;
+      const pathFor = field => DATA.annual.map((row, index) => `${index ? "L" : "M"}${x(row.year).toFixed(1)},${y(row[field]).toFixed(1)}`).join(" ");
+
+      svg.innerHTML = "";
+      yTicks.forEach(tick => {
+        const yy = y(tick);
+        svg.append(svgEl("line", { x1: left, x2: W - right, y1: yy, y2: yy, class: tick === 0 && trendMode === "balance" ? "zero-line" : "grid-line" }));
+        const label = trendMode === "balance" && tick < 0 ? `−${number(Math.abs(tick))}` : number(tick);
+        svg.append(svgEl("text", { x: left - 12, y: yy + 4, "text-anchor": "end", class: "axis-label" }, label));
+      });
+
+      const selectedX = x(selectedYear);
+      svg.append(svgEl("line", { x1: selectedX, x2: selectedX, y1: top, y2: H - bottom, class: "selected-line" }));
+      const yearTicks = DATA.annual.map(row => row.year).filter(year => year === 1988 || year === 2020 || year % 5 === 0);
+      yearTicks.forEach(year => svg.append(svgEl("text", { x: x(year), y: H - 15, "text-anchor": "middle", class: "axis-label" }, String(year))));
+
+      if (trendMode === "flows") {
+        svg.append(svgEl("path", { d: pathFor("exports"), class: "export-line" }));
+        svg.append(svgEl("path", { d: pathFor("imports"), class: "import-line" }));
+        DATA.annual.forEach(row => {
+          [["exports", "point-export", "Exports"], ["imports", "point-import", "Imports"]].forEach(([field, pointClass, label]) => {
+            const point = svgEl("circle", { cx: x(row.year), cy: y(row[field]), r: row.year === selectedYear ? 5 : 3.1, class: `point ${pointClass}`, tabindex: "0", role: "button", "aria-label": `${row.year} ${label}: ${formatT(row[field])}`, "data-year": row.year });
+            const title = svgEl("title", {}, `${row.year} · ${label}: ${formatT(row[field])} · Balance: ${formatSignedT(row.balance)}`);
+            point.append(title);
+            svg.append(point);
+          });
+        });
+        document.getElementById("trend-subtitle").textContent = "Annual exports and imports, in trillion yen";
+        document.getElementById("trend-legend").innerHTML = '<span class="legend-item"><i class="swatch swatch-export"></i>Exports</span><span class="legend-item"><i class="swatch swatch-import"></i>Imports</span>';
+      } else {
+        svg.append(svgEl("path", { d: pathFor("balance"), class: "balance-line" }));
+        DATA.annual.forEach(row => {
+          const point = svgEl("circle", { cx: x(row.year), cy: y(row.balance), r: row.year === selectedYear ? 5 : 3.2, class: "point point-balance", tabindex: "0", role: "button", "aria-label": `${row.year} trade balance: ${formatSignedT(row.balance)}`, "data-year": row.year });
+          point.append(svgEl("title", {}, `${row.year} · Trade balance: ${formatSignedT(row.balance)}`));
+          svg.append(point);
+        });
+        document.getElementById("trend-subtitle").textContent = "Exports minus imports, in trillion yen; zero is the balance line";
+        document.getElementById("trend-legend").innerHTML = '<span class="legend-item"><i class="swatch swatch-balance"></i>Trade balance</span><span class="legend-item">Above zero = surplus · Below zero = deficit</span>';
+      }
+
+      svg.querySelectorAll("[data-year]").forEach(point => {
+        point.addEventListener("click", () => setSelectedYear(point.getAttribute("data-year")));
+        point.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setSelectedYear(point.getAttribute("data-year"));
+          }
+        });
+      });
+    }
+
+    const featureLabels = {
+      export_yoy_pct: "Export growth",
+      import_yoy_pct: "Import growth",
+      balance_share_pct: "Balance share",
+      balance_share_change_pp: "Balance-share change",
+    };
+    const featureValue = (feature, value) => {
+      const sign = value > 0 ? "+" : "";
+      return feature === "balance_share_change_pp"
+        ? `${sign}${Number(value).toFixed(1)} pp`
+        : `${sign}${Number(value).toFixed(1)}%`;
+    };
+
+    function renderInsightBrief() {
+      const target = document.getElementById("insight-list");
+      target.replaceChildren();
+      document.getElementById("insight-year").textContent = String(selectedYear);
+
+      const addRow = (labelText, detailText) => {
+        const row = document.createElement("li");
+        row.className = "insight-row";
+        const label = document.createElement("strong");
+        label.className = "insight-label";
+        label.textContent = labelText;
+        const detail = document.createElement("span");
+        detail.className = "insight-text";
+        detail.textContent = detailText;
+        row.append(label, detail);
+        target.append(row);
+      };
+
+      const annual = annualByYear.get(selectedYear);
+      const growthText = annual.totalGrowth == null
+        ? "Total-trade year-over-year growth is unavailable at the archive start."
+        : `Total trade changed ${formatPct(annual.totalGrowth)} from ${selectedYear - 1}.`;
+      addRow(
+        "Annual picture",
+        `${selectedYear}: exports ${formatT(annual.exports)}, imports ${formatT(annual.imports)}, balance ${formatSignedT(annual.balance)}. ${growthText}`
+      );
+
+      const direction = movementMode;
+      const directionLabel = direction === "exports" ? "exports" : "imports";
+      if (selectedMapIso) {
+        const feature = DATA.mapFeatures.find(row => row.id === selectedMapIso);
+        const current = DATA.mapValues[String(selectedYear)][direction][selectedMapIso] || 0;
+        const previousMap = DATA.mapValues[String(selectedYear - 1)];
+        const directionTotal = annual[direction];
+        const share = directionTotal ? current / directionTotal * 100 : 0;
+        const comparison = previousMap
+          ? `, a change of ${formatSignedT(current - (previousMap[direction][selectedMapIso] || 0))} from ${selectedYear - 1}`
+          : "; no previous-year map observation is available";
+        addRow(
+          "Selected partner",
+          `${feature.properties.name} accounts for ${share.toFixed(1)}% of Japan's ${directionLabel}: ${formatT(current)}${comparison}.`
+        );
+      } else {
+        const change = DATA.partnerMovers[String(selectedYear)];
+        if (!change) {
+          addRow("Partner shifts", "No prior-year partner snapshot is available for comparison.");
+        } else {
+          const gain = change[direction].gainers[0];
+          const decline = change[direction].decliners[0];
+          const gainText = gain ? `largest increase: ${gain.name} ${formatSignedT(gain.change)} (${gain.shareChangePp > 0 ? "+" : ""}${gain.shareChangePp.toFixed(1)} pp share)` : "no positive partner change";
+          const declineText = decline ? `largest decrease: ${decline.name} ${formatSignedT(decline.change)} (${decline.shareChangePp > 0 ? "+" : ""}${decline.shareChangePp.toFixed(1)} pp share)` : "no negative partner change";
+          addRow("Partner shifts", `${directionLabel[0].toUpperCase()}${directionLabel.slice(1)} vs ${change.previousYear}: ${gainText}; ${declineText}. These are value contributions, not causes.`);
+        }
+      }
+
+      const yearSignals = DATA.anomalyEvents
+        .filter(row => row.year === selectedYear)
+        .sort((a, b) => b.scorePercentile - a.scorePercentile);
+      if (yearSignals.length) {
+        const signal = yearSignals[0];
+        const date = `${signal.year}-${String(signal.month).padStart(2, "0")}`;
+        addRow(
+          "Model signal",
+          `${date} ranked highest within ${selectedYear}: ${featureLabels[signal.driver]} ${featureValue(signal.driver, signal.driverValue)} vs archive median ${featureValue(signal.driver, signal.driverBaseline)}; ${signal.scorePercentile.toFixed(1)}th percentile, robust z ${signal.driverRobustZ.toFixed(1)}. A review cue, not a causal finding.`
+        );
+      } else {
+        addRow("Model signal", `No month in ${selectedYear} crossed the archive's top-2% Isolation Forest review cut.`);
+      }
+    }
+
+    function buildCopilotContext() {
+      const yearKey = String(selectedYear);
+      const selectedFeature = selectedMapIso
+        ? DATA.mapFeatures.find(feature => feature.id === selectedMapIso)
+        : null;
+      const currentMap = DATA.mapValues[yearKey];
+      const previousMap = DATA.mapValues[String(selectedYear - 1)];
+      let selectedCountry = null;
+      if (selectedFeature) {
+        const exports = currentMap.exports[selectedMapIso] || 0;
+        const imports = currentMap.imports[selectedMapIso] || 0;
+        selectedCountry = {
+          name: selectedFeature.properties.name,
+          iso3: selectedMapIso,
+          exportsTrillionJPY: exports,
+          importsTrillionJPY: imports,
+          exportSharePct: annualByYear.get(selectedYear).exports ? exports / annualByYear.get(selectedYear).exports * 100 : 0,
+          importSharePct: annualByYear.get(selectedYear).imports ? imports / annualByYear.get(selectedYear).imports * 100 : 0,
+          previousYear: previousMap ? selectedYear - 1 : null,
+          exportChangeTrillionJPY: previousMap ? exports - (previousMap.exports[selectedMapIso] || 0) : null,
+          importChangeTrillionJPY: previousMap ? imports - (previousMap.imports[selectedMapIso] || 0) : null,
+        };
+      }
+      const signals = DATA.anomalyEvents
+        .filter(row => row.year === selectedYear)
+        .map(row => ({
+          month: row.month,
+          scorePercentile: row.scorePercentile,
+          driver: featureLabels[row.driver],
+          driverValue: featureValue(row.driver, row.driverValue),
+          archiveMedian: featureValue(row.driver, row.driverBaseline),
+          robustZ: row.driverRobustZ,
+        }));
+
+      return {
+        year: selectedYear,
+        archive: { startYear: 1988, endYear: 2020, unit: "nominal trillion JPY" },
+        Annual: annualByYear.get(selectedYear),
+        "Partner rankings": DATA.partners[yearKey],
+        "Partner movements": DATA.partnerMovers[yearKey] || null,
+        "Year comparison": getComparisonEvidence(),
+        Concentration: {
+          shares: DATA.concentration[yearKey] || null,
+          hhi: DATA.hhi[yearKey] || null,
+        },
+        Products: DATA.products[yearKey],
+        "Isolation Forest": signals,
+        "Selected country": selectedCountry,
+      };
+    }
+
+    function renderCopilotHistory() {
+      const target = document.getElementById("copilot-history");
+      target.replaceChildren();
+      const messages = copilotPendingQuestion
+        ? [...copilotMessages, { role: "user", content: copilotPendingQuestion }]
+        : copilotMessages;
+      document.getElementById("copilot-empty").hidden = messages.length > 0;
+      messages.forEach(message => {
+        const row = document.createElement("div");
+        row.className = `copilot-message ${message.role}`;
+        const role = document.createElement("span");
+        role.className = "copilot-message-role";
+        role.textContent = message.role === "user" ? "You" : "Archive copilot";
+        const text = document.createElement("p");
+        text.className = "copilot-message-text";
+        text.textContent = message.content;
+        row.append(role, text);
+        if (message.role === "assistant") {
+          const sourceLinks = {
+            "Annual": "#trade-summary",
+            "Partner rankings": "#partner-heading",
+            "Partner movements": "#movers-heading",
+            "Year comparison": "#comparison-heading",
+            "Concentration": "#concentration-heading",
+            "Products": "#product-heading",
+            "Isolation Forest": "#anomaly-heading",
+            "Selected country": "#partner-map-heading",
+          };
+          const sources = document.createElement("div");
+          sources.className = "copilot-sources";
+          if (message.sources && message.sources.length) {
+            message.sources.forEach(source => {
+              if (!sourceLinks[source]) return;
+              const link = document.createElement("a");
+              link.className = "copilot-source";
+              link.href = sourceLinks[source];
+              link.textContent = source;
+              sources.append(link);
+            });
+          } else {
+            const status = document.createElement("span");
+            status.className = "copilot-source unsupported";
+            status.textContent = message.refusal ? "Model refusal" : "Outside supplied evidence";
+            sources.append(status);
+          }
+          row.append(sources);
+        }
+        target.append(row);
+      });
+    }
+
+    function renderCopilotPrompts() {
+      const target = document.getElementById("copilot-prompts");
+      target.replaceChildren();
+      const feature = selectedMapIso
+        ? DATA.mapFeatures.find(row => row.id === selectedMapIso)
+        : null;
+      const changes = DATA.partnerMovers[String(selectedYear)];
+      const yearSignals = DATA.anomalyEvents.filter(row => row.year === selectedYear);
+      const comparisonQuestion = `Compare Japan's nominal exports, imports, trade balance, total trade, and largest partner shifts in ${comparisonYearA} and ${comparisonYearB}. Keep observations descriptive and do not infer causes.`;
+      const partnerPrompt = feature
+        ? `Summarize ${feature.properties.name}'s mapped exports, imports, and shares in ${selectedYear}. Compare with ${selectedYear - 1} if available; do not infer causes.`
+        : changes
+          ? `Which export partners had the largest increase and decrease in ${selectedYear} versus ${changes.previousYear}? Include value and share changes; do not infer causes.`
+          : `Summarize the available Japan trade partner evidence for ${selectedYear} and explain which prior-year comparisons are unavailable.`;
+      const signalPrompt = yearSignals.length
+        ? `Explain the highest-ranked Isolation Forest signal in ${selectedYear}. Include its driver, archive median, percentile, and robust z score; do not infer a cause.`
+        : `Did any month in ${selectedYear} cross the archive's top-2% Isolation Forest review cutoff? Explain what an absence of flags can and cannot show.`;
+      const prompts = [
+        {
+          label: "Period comparison",
+          question: comparisonQuestion,
+        },
+        {
+          label: "Year summary",
+          question: `Summarize exports, imports, balance, and total-trade growth for ${selectedYear}. Use only the supplied evidence.`,
+        },
+        {
+          label: feature ? "Selected country" : "Partner shifts",
+          question: partnerPrompt,
+        },
+        {
+          label: "Model signal",
+          question: signalPrompt,
+        },
+      ];
+      prompts.forEach(prompt => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "copilot-prompt";
+        button.textContent = prompt.label;
+        button.addEventListener("click", () => {
+          const field = document.getElementById("copilot-question");
+          field.value = prompt.question;
+          field.focus();
+          document.getElementById("copilot-status").textContent = `Question filled for ${selectedYear} and comparison ${comparisonYearA}–${comparisonYearB}. Submit it when ready.`;
+        });
+        target.append(button);
+      });
+    }
+
+    function clearCopilotHistory(message = "Chat cleared.") {
+      copilotRequestId += 1;
+      if (copilotAbortController) copilotAbortController.abort();
+      copilotAbortController = null;
+      copilotBusy = false;
+      copilotPendingQuestion = null;
+      copilotMessages = [];
+      renderCopilotHistory();
+      document.getElementById("copilot-submit").disabled = !copilotApiReady;
+      if (message) document.getElementById("copilot-status").textContent = message;
+    }
+
+    async function checkCopilotStatus() {
+      const status = document.getElementById("copilot-status");
+      const submit = document.getElementById("copilot-submit");
+      try {
+        const response = await fetch("/api/status", { cache: "no-store" });
+        if (!response.ok) throw new Error("Local status route is unavailable.");
+        const result = await response.json();
+        copilotApiReady = Boolean(result.ready);
+        submit.disabled = !copilotApiReady;
+        status.textContent = copilotApiReady
+          ? `Ready · ${result.model}. Submit a question to send selected-year and comparison evidence to the API.`
+          : "Local server is running, but OPENAI_API_KEY is not set. Set it in the server's PowerShell session and restart the server.";
+      } catch {
+        copilotApiReady = false;
+        submit.disabled = true;
+        status.textContent = "Start the local copilot with `python scripts/69_trade_insight_server.py` after setting OPENAI_API_KEY in PowerShell.";
+      }
+    }
+
+    async function submitCopilotQuestion(event) {
+      event.preventDefault();
+      if (copilotBusy) return;
+      const field = document.getElementById("copilot-question");
+      const question = field.value.trim();
+      if (!question) {
+        document.getElementById("copilot-status").textContent = "Enter a question first.";
+        field.focus();
+        return;
+      }
+      if (!copilotApiReady) {
+        await checkCopilotStatus();
+        return;
+      }
+
+      const requestId = ++copilotRequestId;
+      const previousMessages = copilotMessages.slice(-COPILOT_HISTORY_LIMIT);
+      copilotPendingQuestion = question;
+      copilotBusy = true;
+      copilotAbortController = new AbortController();
+      document.getElementById("copilot-submit").disabled = true;
+      document.getElementById("copilot-status").textContent = "Preparing a grounded answer…";
+      renderCopilotHistory();
+
+      try {
+        const response = await fetch("/api/insights", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question,
+            history: previousMessages,
+            context: buildCopilotContext(),
+          }),
+          signal: copilotAbortController.signal,
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || `Request failed (${response.status}).`);
+        if (requestId !== copilotRequestId) return;
+        copilotMessages = [
+          ...previousMessages,
+          { role: "user", content: question },
+          { role: "assistant", content: result.answer, sources: result.sources, supported: result.supported, refusal: result.refusal },
+        ].slice(-8);
+        copilotPendingQuestion = null;
+        field.value = "";
+        renderCopilotHistory();
+        document.getElementById("copilot-status").textContent = result.refusal
+          ? "The model declined the request."
+          : result.supported
+            ? `Answered with ${result.model}. Select a source label to inspect that section.`
+            : "The supplied selected-year and comparison evidence could not support this answer.";
+      } catch (error) {
+        if (requestId !== copilotRequestId) return;
+        copilotPendingQuestion = null;
+        renderCopilotHistory();
+        document.getElementById("copilot-status").textContent = error.name === "AbortError"
+          ? "Request cancelled."
+          : error.message || "Copilot request failed.";
+      } finally {
+        if (requestId === copilotRequestId) {
+          copilotBusy = false;
+          copilotAbortController = null;
+          document.getElementById("copilot-submit").disabled = !copilotApiReady;
+        }
+      }
+    }
+
+    function renderAnomalySignals() {
+      const svg = document.getElementById("anomaly-chart");
+      const W = 960, H = 300, left = 66, right = 18, top = 16, bottom = 38;
+      const plotW = W - left - right, plotH = H - top - bottom;
+      const start = DATA.anomalies[0];
+      const end = DATA.anomalies[DATA.anomalies.length - 1];
+      const startIndex = start.year * 12 + start.month - 1;
+      const endIndex = end.year * 12 + end.month - 1;
+      const x = row => left + ((row.year * 12 + row.month - 1) - startIndex) / (endIndex - startIndex) * plotW;
+      const y = value => top + (100 - value) / 100 * plotH;
+      svg.innerHTML = "";
+
+      [0, 50, 90, 98, 100].forEach(tick => {
+        const yy = y(tick);
+        svg.append(svgEl("line", { x1: left, x2: W - right, y1: yy, y2: yy, class: tick === 98 ? "threshold-line" : "grid-line" }));
+        svg.append(svgEl("text", { x: left - 10, y: yy + 4, "text-anchor": "end", class: "axis-label" }, String(tick)));
+      });
+      [1989, 1995, 2000, 2005, 2010, 2015, 2020].forEach(year => {
+        const marker = DATA.anomalies.find(row => row.year === year && row.month === 1);
+        if (marker) svg.append(svgEl("text", { x: x(marker), y: H - 12, "text-anchor": "middle", class: "axis-label" }, String(year)));
+      });
+
+      DATA.anomalies.forEach(row => {
+        const flagged = row.isOutlier;
+        const point = svgEl("circle", {
+          cx: x(row),
+          cy: y(row.scorePercentile),
+          r: flagged ? 5 : 2.1,
+          class: `signal-dot${flagged ? " outlier" : ""}`,
+          ...(flagged ? { tabindex: "0", role: "button", "data-year": row.year, "data-ym": row.ym } : { "aria-hidden": "true" }),
+        });
+        if (flagged) {
+          const detail = `${row.year}-${String(row.month).padStart(2, "0")} · ${featureLabels[row.driver]} ${featureValue(row.driver, row.driverValue)} vs archive median ${featureValue(row.driver, row.driverBaseline)} · robust z ${row.driverRobustZ.toFixed(1)} · score rank ${row.scorePercentile.toFixed(1)}th percentile`;
+          point.setAttribute("aria-label", detail);
+          point.append(svgEl("title", {}, detail));
+          point.addEventListener("click", () => setSelectedYear(row.year));
+          point.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              setSelectedYear(row.year);
+            }
+          });
+        }
+        svg.append(point);
+      });
+
+      const target = document.getElementById("signal-list");
+      target.replaceChildren();
+      DATA.anomalyEvents.forEach((row, index) => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "signal-item";
+        button.setAttribute("aria-label", `Inspect ${row.year}-${String(row.month).padStart(2, "0")}: ${featureLabels[row.driver]} ${featureValue(row.driver, row.driverValue)} compared with archive median ${featureValue(row.driver, row.driverBaseline)}, robust z ${row.driverRobustZ.toFixed(1)}`);
+        const rank = document.createElement("span");
+        rank.className = "signal-rank";
+        rank.textContent = String(index + 1).padStart(2, "0");
+        const copy = document.createElement("span");
+        copy.className = "signal-copy";
+        const date = document.createElement("span");
+        date.className = "signal-date";
+        date.textContent = `${row.year}-${String(row.month).padStart(2, "0")}`;
+        const detail = document.createElement("span");
+        detail.className = "signal-detail";
+        detail.textContent = `${featureLabels[row.driver]} ${featureValue(row.driver, row.driverValue)} · median ${featureValue(row.driver, row.driverBaseline)} · robust z ${row.driverRobustZ.toFixed(1)}`;
+        copy.append(date, detail);
+        const score = document.createElement("span");
+        score.className = "signal-score";
+        score.textContent = `${row.scorePercentile.toFixed(1)}th pct.`;
+        button.append(rank, copy, score);
+        button.addEventListener("click", () => setSelectedYear(row.year));
+        item.append(button);
+        target.append(item);
+      });
+
+      const topEvent = DATA.anomalyEvents[0];
+      const topDate = `${topEvent.year}-${String(topEvent.month).padStart(2, "0")}`;
+      document.getElementById("model-signal-summary").textContent =
+        `Highest-ranked month: ${topDate}. ${featureLabels[topEvent.driver]} was ${featureValue(topEvent.driver, topEvent.driverValue)}, compared with a full-archive median of ${featureValue(topEvent.driver, topEvent.driverBaseline)} (robust z ${topEvent.driverRobustZ.toFixed(1)}). The model flags an unusual movement; this does not identify its cause.`;
+    }
+
+    function drawSeasonality() {
+      const svg = document.getElementById("seasonality-chart");
+      const W = 560, H = 245, left = 46, right = 8, top = 12, bottom = 34;
+      const plotW = W - left - right, plotH = H - top - bottom;
+      const max = Math.max(...DATA.seasonality.flatMap(row => [row.exports, row.imports]));
+      const step = niceStep(max / 4);
+      const yMax = Math.ceil(max / step) * step;
+      const y = value => top + (yMax - value) / yMax * plotH;
+      svg.innerHTML = "";
+      for (let i = 0; i <= 4; i++) {
+        const tick = i * yMax / 4;
+        const yy = y(tick);
+        svg.append(svgEl("line", { x1: left, x2: W - right, y1: yy, y2: yy, class: "grid-line" }));
+        svg.append(svgEl("text", { x: left - 7, y: yy + 4, "text-anchor": "end", class: "axis-label" }, number(tick)));
+      }
+      const groupW = plotW / 12, gap = Math.min(4, groupW * .1), barW = (groupW - gap * 2) / 2;
+      const monthLabels = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      DATA.seasonality.forEach((row, index) => {
+        const gx = left + index * groupW + gap;
+        const exportY = y(row.exports), importY = y(row.imports);
+        const exportBar = svgEl("rect", { x: gx, y: exportY, width: barW, height: top + plotH - exportY, rx: 2, fill: "var(--navy)" });
+        exportBar.append(svgEl("title", {}, `${monthLabels[index]} average exports: ${formatT(row.exports)}`));
+        const importBar = svgEl("rect", { x: gx + barW + 2, y: importY, width: barW, height: top + plotH - importY, rx: 2, fill: "var(--vermillion)" });
+        importBar.append(svgEl("title", {}, `${monthLabels[index]} average imports: ${formatT(row.imports)}`));
+        svg.append(exportBar, importBar);
+        svg.append(svgEl("text", { x: left + index * groupW + groupW / 2, y: H - 10, "text-anchor": "middle", class: "axis-label" }, monthLabels[index]));
+      });
+    }
+
+    slider.addEventListener("input", event => setSelectedYear(event.target.value));
+    document.querySelectorAll(".mode-button").forEach(button => {
+      button.addEventListener("click", () => {
+        trendMode = button.dataset.mode;
+        document.querySelectorAll(".mode-button").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        drawTrend();
+      });
+    });
+    document.querySelectorAll(".concentration-mode").forEach(button => {
+      button.addEventListener("click", () => {
+        concentrationMode = button.dataset.mode;
+        document.querySelectorAll(".concentration-mode").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        drawConcentration();
+      });
+    });
+    document.querySelectorAll(".movement-mode").forEach(button => {
+      button.addEventListener("click", () => {
+        movementMode = button.dataset.mode;
+        document.querySelectorAll(".movement-mode").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        renderMovements();
+        renderInsightBrief();
+      });
+    });
+    document.querySelectorAll(".map-mode").forEach(button => {
+      button.addEventListener("click", () => {
+        mapMode = button.dataset.mode;
+        document.querySelectorAll(".map-mode").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        drawPartnerMap();
+      });
+    });
+    document.getElementById("copilot-form").addEventListener("submit", submitCopilotQuestion);
+    document.getElementById("copilot-clear").addEventListener("click", () => clearCopilotHistory("Chat cleared."));
+    initializeComparisonControls();
+    drawComparison();
+    drawSeasonality();
+    renderAnomalySignals();
+    setSelectedYear(selectedYear);
+    checkCopilotStatus();
+  </script>
+</body>
+</html>
