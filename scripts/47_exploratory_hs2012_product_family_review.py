@@ -140,7 +140,7 @@ def main():
     )
 
     # Keep original register fields and append review fields.
-    df.drop(columns=["description_lower"], inplace=True)
+    df = df.drop(columns=["description_lower"])
     df.to_csv(OUT_DETAIL, index=False)
 
     # Count code hits for each family.

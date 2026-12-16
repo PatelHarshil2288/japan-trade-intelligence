@@ -84,6 +84,7 @@ def main():
         sheet_name=SHEET_NAME,
         header=None,
         dtype=object,
+        engine="openpyxl",
     )
 
     # Locate the row containing the official column headings.

@@ -54,7 +54,17 @@ Run the complete pipeline, including the source checks, semiconductor QA, both d
 .\.venv\Scripts\python.exe scripts\70_run_full_project.py
 ```
 
-The runner executes scripts `00–66`, then `68` before `67` because the dashboard uses the anomaly output. It starts script `69` briefly with no API key for a loopback health check and sends no model request. Per-script logs go to `logs/project_runs/`; the run summary is written to `reports/71_project_execution_report.md`. The large CSV/SQLite integrity scan and Parquet quality checks can take several minutes.
+The runner executes scripts `00–66`, then `68` before `67` because the dashboard uses the anomaly output, and then packages the finished release with `72`. It starts script `69` briefly with no API key for a loopback health check and sends no model request. Per-script logs go to `logs/project_runs/`; the run summary is written to `reports/71_project_execution_report.md`. The large CSV/SQLite integrity scan and Parquet quality checks can take several minutes.
+
+To rebuild only the compact, shareable package with the finished dashboards, supporting reports, and optional local copilot server:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\72_package_visual_release.py
+```
+
+The package is written to `dist/japan_trade_intelligence_release.zip`; the Pages-ready site is written to `dist/japan_trade_intelligence_pages/`. Both omit the raw archive, local databases and per-script logs; the full analysis still requires the source data described above.
+
+To publish through GitHub Pages, push the workflow in `.github/workflows/deploy-pages.yml`, set **Settings → Pages → Source** to **GitHub Actions**, then run **Deploy Japan Trade Intelligence** from the repository’s Actions tab. The workflow is manual so local builds do not publish automatically.
 
 To rebuild just the historical overview and model outputs:
 

@@ -1,6 +1,7 @@
 # Japan Trade Intelligence — completion audit
 
-**Audit date:** 14 December 2026  
+**Audit date:** 16 December 2026
+
 **Archive period:** January 1988–December 2020  
 **Overall result:** complete; all numbered analysis and build scripts passed after the repairs below.
 
@@ -13,6 +14,8 @@
 - [Isolation Forest model card](70_trade_anomaly_model_card.md)
 - [Data contract and interpretation rules](69_trade_overview_data_contract_draft.md)
 - [One-command pipeline runner](../scripts/70_run_full_project.py)
+- Shareable visual release, produced at the end of the full pipeline
+- Pages-ready site build and manually triggered deployment workflow
 
 The historical dashboard covers 33 years and includes annual exports, imports and balance; partner rankings and geographic coverage; seasonality; concentration; selected-year HS6 snapshots; a two-year comparison with an all-partner CSV export; a deterministic comparison brief; retrospective anomaly signals; and an optional evidence-bounded AI copilot.
 
@@ -30,6 +33,7 @@ All numbered analysis and build scripts from `00` through `68` were executed in 
 | `52–66` | PASS | Semiconductor analyses, dashboard, cross-phase QA and findings report |
 | `67–68` | PASS | Historical overview build and anomaly model build |
 | `69` | PASS | Loopback dashboard and status routes returned successfully with no API key; no model request was made |
+| `72` | PASS | Release links, ZIP integrity, bundled no-key server health check, and Pages-ready site build |
 
 The full repeatable run is available with:
 
@@ -51,6 +55,8 @@ It writes per-script logs to `logs/project_runs/` and a fresh execution report t
 - The Isolation Forest scored **384 months** and marked **8 review candidates** at the configured 2% cut. These are retrospective review ranks, not probabilities or forecasts.
 - Country enrichment mapped every partner code used in the semiconductor partner-change files. The overview map separately discloses country codes without a geographic match.
 - `compileall` passed for the complete `scripts/` tree, and the local links in both dashboards and the landing page resolve to existing files.
+- Browser review at **320px** and **390px** CSS viewport widths found no page-level horizontal overflow. The year slider, linked metrics, trend-mode switch, year comparison and map selection all updated correctly; the interaction pass raised no JavaScript exceptions.
+- The visual release archive passed 14 local document-link checks, ZIP integrity, and bundled no-key server health. The Pages-ready build passed 20 local document-link checks and served its landing page and dashboard over loopback. Neither check made a model request.
 
 ## Repairs made during the audit
 
@@ -61,6 +67,9 @@ It writes per-script logs to `logs/project_runs/` and a fresh execution report t
 5. **Duplicate transition-context columns.** Script `27` merged both transition directions separately, creating suffixed columns and a missing `other_edition` error. It now builds a single direction-aware context table before joining.
 6. **Fixed machine-specific paths.** Numbered scripts `01–66` now resolve paths from their own repository location rather than requiring `D:\Japan_Trade_Intelligence`.
 7. **Reproducibility and presentation.** Added a project-wide runner, repository dependency manifest, this completion audit, and a standalone landing page linking both dashboards and their methods.
+8. **Spreadsheet compatibility notices.** Scripts `20`, `21`, and `36` now select the Excel engine explicitly by workbook format; this also fixed `BadZipFile` messages caused by reading legacy `.xls` files with OpenPyXL. Script `47` no longer uses deprecated in-place `drop`. All four scripts were rerun and passed without warnings or errors.
+9. **Single-command handoff.** Script `70` now runs the complete pipeline through script `72`, which builds and validates the shareable ZIP after both dashboards are generated.
+10. **Deployment preparation.** Script `72` also creates a root-indexed Pages artifact. The repository includes a manual GitHub Actions workflow; publishing still requires selecting GitHub Actions as the Pages source and triggering that workflow.
 
 ## Review items and interpretation limits
 

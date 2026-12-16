@@ -25,7 +25,8 @@ for file in excel_files:
     print("=" * 75)
 
     try:
-        workbook = pd.ExcelFile(file)
+        engine = "calamine" if file.suffix.lower() == ".xls" else "openpyxl"
+        workbook = pd.ExcelFile(file, engine=engine)
 
         print("SHEETS:", workbook.sheet_names)
 
@@ -36,7 +37,8 @@ for file in excel_files:
                 file,
                 sheet_name=sheet,
                 header=None,
-                nrows=8
+                nrows=8,
+                engine=engine,
             )
 
             print("PREVIEW:")

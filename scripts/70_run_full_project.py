@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 LOG_ROOT = ROOT / "logs" / "project_runs"
 REPORT = ROOT / "reports" / "71_project_execution_report.md"
-PIPELINE_ORDER = [*range(67), 68, 67]
+PIPELINE_ORDER = [*range(67), 68, 67, 72]
 
 
 def find_script(number: int) -> Path:
@@ -141,7 +141,7 @@ def write_report(
         f"Scope: {scope}",
         f"Overall result: **{overall}**",
         "",
-        "Scripts run in dependency order. Script 68 is included before script 67 when the overview build is selected. Script 69 is started briefly for a loopback health check when script 67 runs, with `OPENAI_API_KEY` removed; no model request is sent.",
+        "Scripts run in dependency order. Script 68 is included before script 67 when the overview build is selected. Script 72 packages the completed dashboards after they build. Script 69 is started briefly for a loopback health check when script 67 runs, with `OPENAI_API_KEY` removed; no model request is sent.",
         "",
         "The full project inspection, validation results, repairs and interpretation limits are in the [completion audit](71_project_completion_audit.md).",
         "",
@@ -174,10 +174,10 @@ def main() -> int:
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start-at", type=int, default=0, help="First numbered script to run (default: 0).")
-    parser.add_argument("--through", type=int, default=68, help="Last numbered script to run (default: 68).")
+    parser.add_argument("--through", type=int, default=72, help="Last numbered build script to run (default: 72).")
     args = parser.parse_args()
-    if args.start_at < 0 or args.through > 68 or args.start_at > args.through:
-        parser.error("Use a range from 0 through 68, with start-at <= through.")
+    if args.start_at < 0 or args.through > 72 or args.start_at > args.through:
+        parser.error("Use a range from 0 through 72, with start-at <= through.")
 
     selected_order = [
         number for number in PIPELINE_ORDER
@@ -187,8 +187,8 @@ def main() -> int:
         selected_order.insert(selected_order.index(67), 68)
 
     scope = f"scripts {args.start_at:02d}–{args.through:02d}"
-    if args.start_at == 0 and args.through == 68:
-        scope += " (full pipeline)"
+    if args.start_at == 0 and args.through == 72:
+        scope = "full pipeline (analysis scripts 00–68, release package 72)"
 
     run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
     log_dir = LOG_ROOT / run_id

@@ -36,7 +36,8 @@ for filename in TRANSITION_FILES:
         continue
 
     try:
-        workbook = pd.ExcelFile(file)
+        engine = "calamine" if file.suffix.lower() == ".xls" else "openpyxl"
+        workbook = pd.ExcelFile(file, engine=engine)
         print("SHEETS:", workbook.sheet_names)
 
         for sheet in workbook.sheet_names:
@@ -44,7 +45,8 @@ for filename in TRANSITION_FILES:
                 file,
                 sheet_name=sheet,
                 header=None,
-                dtype=str
+                dtype=str,
+                engine=engine,
             )
 
             print("\n" + "-" * 70)
