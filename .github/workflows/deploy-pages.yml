@@ -1,6 +1,14 @@
 name: Deploy Japan Trade Intelligence
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/deploy-pages.yml"
+      - "reports/**"
+      - "scripts/69_trade_insight_server.py"
+      - "scripts/70_run_full_project.py"
+      - "scripts/72_package_visual_release.py"
   workflow_dispatch:
 
 permissions:

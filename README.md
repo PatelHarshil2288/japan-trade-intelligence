@@ -64,7 +64,7 @@ To rebuild only the compact, shareable package with the finished dashboards, sup
 
 The package is written to `dist/japan_trade_intelligence_release.zip`; the Pages-ready site is written to `dist/japan_trade_intelligence_pages/`. Both omit the raw archive, local databases and per-script logs; the full analysis still requires the source data described above.
 
-To publish through GitHub Pages, push the workflow in `.github/workflows/deploy-pages.yml`, set **Settings → Pages → Source** to **GitHub Actions**, then run **Deploy Japan Trade Intelligence** from the repository’s Actions tab. The workflow is manual so local builds do not publish automatically.
+To publish through GitHub Pages, set **Settings → Pages → Source** to **GitHub Actions**. After that, pushes to `main` that change a dashboard report, the release builder, or the optional copilot server deploy automatically. You can also run **Deploy Japan Trade Intelligence** manually from the repository’s Actions tab. A local build alone does not publish anything.
 
 To rebuild just the historical overview and model outputs:
 
