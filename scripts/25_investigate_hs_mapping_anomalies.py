@@ -62,6 +62,11 @@ rel["relationship_match"] = (
 )
 
 mismatches = rel[~rel["relationship_match"]].copy()
+mismatches["review_status"] = "unresolved"
+mismatches["review_note"] = (
+    "Source relationship-label semantics have not been independently confirmed; "
+    "the calculated degree label is diagnostic only."
+)
 
 print("\nRELATIONSHIP LABEL VALIDATION")
 print("Matching rows:", int(rel["relationship_match"].sum()))

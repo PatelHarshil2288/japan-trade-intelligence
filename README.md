@@ -6,14 +6,22 @@ An end-to-end data engineering and visualization project for Japan’s merchandi
 
 Open the project landing page: **[reports/index.html](reports/index.html)**.
 
+The historical overview is also published on [GitHub Pages](https://patelharshil2288.github.io/japan-trade-intelligence/reports/japan_trade_overview_1988_2020.html). The published site is a static archive experience; the optional AI copilot is local-only and is not hosted for public visitors.
+
 It links to both interactive dashboards:
 
 - **[Historical overview · 1988–2020](reports/japan_trade_overview_1988_2020.html)** — annual exports/imports/balance, partners and map, seasonality, concentration, product snapshots, arbitrary two-year comparisons, CSV export, evidence brief, anomaly signals, and optional AI copilot.
 - **[Semiconductor drilldown · 2017–2020](reports/semiconductor_trade_dashboard_2017_2020.html)** — country and HS6 contributions for three integrated-circuit categories.
 
-Supporting reports: [semiconductor findings](reports/66_semiconductor_findings_report.md), [model card](reports/70_trade_anomaly_model_card.md), [data contract](reports/69_trade_overview_data_contract_draft.md), and [full completion audit](reports/71_project_completion_audit.md).
+Supporting reports: [semiconductor findings](reports/66_semiconductor_findings_report.md), [model card](reports/70_trade_anomaly_model_card.md), [data contract and source provenance](reports/69_trade_overview_data_contract_draft.md), and [full completion audit](reports/71_project_completion_audit.md).
+
+## Intended reader
+
+The primary audience is a trade analyst or business reader who wants to understand how Japan's exports, imports, and balance changed; which partners and products mattered; which historical months were unusual; and how two selected years compare. The dashboard is descriptive: changes in the archive do not establish why they happened.
 
 ## Archive and measures
+
+The project treats the archive as Japan Customs trade statistics. The [data contract](reports/69_trade_overview_data_contract_draft.md) links the official data and methodology pages, explains reuse terms and transformation rules, and records the source-package metadata that is still missing. The current local CSV and SQLite checksums are recorded there, but the original upstream query, retrieval date, and revision remain unknown. The source inputs are excluded from Git and the release bundle.
 
 | Measure | Value |
 |---|---:|
@@ -33,7 +41,7 @@ The numbered scripts in `scripts/` form a reproducible workflow:
 1. Inspect and reconcile the CSV, SQLite and Parquet archive.
 2. Profile the dataset and check missing values, invalid codes, duplicate records and quantity fields.
 3. Build yearly, monthly, partner, product and HS revision analyses.
-4. Audit official HS concordance references and maintain explicit cross-vintage limitations.
+4. Audit HS concordance references and maintain explicit cross-vintage limitations when the reference-data rights permit it.
 5. Analyze a scoped semiconductor subset and reconcile country/product changes across phases.
 6. Score retrospective monthly anomaly candidates with an Isolation Forest, then build both dashboards.
 
@@ -48,13 +56,21 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+The full workflow includes scripts `20–66`, which process or depend on WCO and UN Comtrade classification references. Their local-use and redistribution permissions have not been confirmed. The runner blocks before starting if those rights are undocumented. Only after written permission covers local processing and the intended outputs, set the opt-in below in the same PowerShell session:
+
+```powershell
+$env:TRADE_REFERENCE_DATA_AUTHORIZED = "1"
+```
+
+This setting does not grant permission; do not set it until the terms or written authorization have been verified. Otherwise, obtain replacement reference data with suitable terms before running those stages.
+
 Run the complete pipeline, including the source checks, semiconductor QA, both dashboard builds, and a local server health check:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\70_run_full_project.py
 ```
 
-The runner executes scripts `00–66`, then `68` before `67` because the dashboard uses the anomaly output, and then packages the finished release with `72`. It starts script `69` briefly with no API key for a loopback health check and sends no model request. Per-script logs go to `logs/project_runs/`; the run summary is written to `reports/71_project_execution_report.md`. The large CSV/SQLite integrity scan and Parquet quality checks can take several minutes.
+With that rights check satisfied, the runner executes scripts `00–66`, then `68` before `67` because the dashboard uses the anomaly output, and then packages the finished release with `72`. It starts script `69` briefly with no API key for a loopback health check and sends no model request. Per-script logs go to `logs/project_runs/`; the run summary is written to `reports/71_project_execution_report.md`. The large CSV/SQLite integrity scan and Parquet quality checks can take several minutes.
 
 To rebuild only the compact, shareable package with the finished dashboards, supporting reports, and optional local copilot server:
 
@@ -77,7 +93,9 @@ The warehouse builder validates an existing Parquet file without overwriting it.
 
 ## Optional AI copilot
 
-The historical dashboard works without an API key; the copilot stays disabled. To enable it, enter the key securely in PowerShell and start the local loopback server:
+The historical dashboard works without an API key; the copilot stays disabled on GitHub Pages. It is local-only; do not expose this development server directly to the public internet. Public hosting requires a managed backend, server-side secret storage, a strict site-origin allowlist, service-side request limits, and spending controls. None is configured in this repository.
+
+To try the copilot locally, enter the key securely in PowerShell and start the loopback server:
 
 ```powershell
 $secureApiKey = Read-Host "OpenAI API key" -AsSecureString

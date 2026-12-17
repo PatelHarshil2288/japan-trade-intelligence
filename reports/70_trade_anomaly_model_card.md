@@ -19,6 +19,18 @@ Flag months whose combination of year-over-year trade movements and trade-balanc
 - The model labels the highest-scoring 2% of the full historical sample as review candidates. Scores are relative to this archive and can change if the period or threshold changes.
 - The displayed driver is the feature with the largest absolute median/MAD robust z-score for that month. It is a descriptive clue, not a causal attribution.
 
+## Sensitivity checks
+
+These checks measure in-sample ranking stability only; there are no labeled events for predictive validation.
+
+- Changing the contamination threshold to 1%, 2%, and 5% flags 4 of 384 at 1%, 8 of 384 at 2%, 20 of 384 at 5%. The threshold changes the review-list size; it does not add outcome labels.
+- Re-fitting with random seeds 0, 17, 42, and 99 retains 6/8, 8/8, 8/8, 7/8 of the default top-ranked months, respectively.
+- Dropping one feature at a time retains these counts from the default top-ranked set:
+  - Without `export_yoy_pct`: 5/8.
+  - Without `import_yoy_pct`: 6/8.
+  - Without `balance_share_pct`: 7/8.
+  - Without `balance_share_change_pp`: 5/8.
+
 ## Highest-ranked review candidates
 
 | Month | Score percentile | Largest feature deviation | Current value | Full-period median |
