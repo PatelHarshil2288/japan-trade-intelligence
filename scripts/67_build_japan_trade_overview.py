@@ -99,6 +99,8 @@ def main() -> None:
         "Cook": "Cook Islands",
         "West Sahara": "Western Sahara",
         "British indian Ocean Territories": "Indian Ocean Territories",
+        "The West Bank and Gaza Strip": "Palestine",
+        "Pitcairn (UK)": "Pitcairn Islands",
     }
     aliases = {
         normalize_place_name(source): normalize_place_name(target)

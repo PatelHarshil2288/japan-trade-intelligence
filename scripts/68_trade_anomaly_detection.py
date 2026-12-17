@@ -8,6 +8,7 @@ from bisect import bisect_right
 from pathlib import Path
 
 import sklearn
+from numpy.typing import ArrayLike
 from sklearn.ensemble import IsolationForest
 from sklearn.preprocessing import RobustScaler
 
@@ -59,6 +60,61 @@ def format_feature(key: str, value: float) -> str:
     return f"{value:+.1f}%"
 
 
+def fit_model(
+    scaled: ArrayLike,
+    random_state: int,
+    contamination: float = CONTAMINATION,
+    n_jobs: int = -1,
+) -> IsolationForest:
+    model = IsolationForest(
+        n_estimators=300,
+        max_samples="auto",
+        contamination=contamination,
+        random_state=random_state,
+        n_jobs=n_jobs,
+    )
+    model.fit(scaled)
+    return model
+
+
+def top_indices(scores: list[float], count: int) -> set[int]:
+    return set(sorted(range(len(scores)), key=scores.__getitem__, reverse=True)[:count])
+
+
+def run_sensitivity_checks(
+    matrix: list[list[float]],
+    scaled: ArrayLike,
+    baseline_scores: list[float],
+    baseline_count: int,
+    feature_names: list[str],
+) -> tuple[list[tuple[int, int, int]], list[tuple[str, int, int]]]:
+    baseline_top = top_indices(baseline_scores, baseline_count)
+    seed_results = []
+    for seed in (0, 17, 42, 99):
+        scores = [
+            -float(value)
+            for value in fit_model(scaled, seed, n_jobs=1).score_samples(scaled)
+        ]
+        overlap = len(baseline_top & top_indices(scores, baseline_count))
+        seed_results.append((seed, len(top_indices(scores, baseline_count)), overlap))
+
+    feature_results = []
+    for excluded_index, feature_name in enumerate(feature_names):
+        reduced = [
+            [value for index, value in enumerate(row) if index != excluded_index]
+            for row in matrix
+        ]
+        scaled_reduced = RobustScaler().fit_transform(reduced)
+        scores = [
+            -float(value)
+            for value in fit_model(scaled_reduced, 42, n_jobs=1).score_samples(scaled_reduced)
+        ]
+        overlap = len(baseline_top & top_indices(scores, baseline_count))
+        feature_results.append((feature_name, baseline_count, overlap))
+
+    return seed_results, feature_results
+
+
 def main() -> None:
     months = read_months()
     lookup = {(row["year"], row["month"]): row for row in months}
@@ -91,17 +147,24 @@ def main() -> None:
 
     matrix = [[float(row[name]) for name in feature_names] for row in observations]
     scaled = RobustScaler().fit_transform(matrix)
-    model = IsolationForest(
-        n_estimators=300,
-        max_samples="auto",
-        contamination=CONTAMINATION,
-        random_state=42,
-        n_jobs=-1,
-    )
-    model.fit(scaled)
+    model = fit_model(scaled, 42)
     scores = [-float(value) for value in model.score_samples(scaled)]
     labels = model.predict(scaled)
     ordered_scores = sorted(scores)
+    flagged_count = sum(label == -1 for label in labels)
+    seed_results, feature_results = run_sensitivity_checks(
+        matrix,
+        scaled,
+        scores,
+        flagged_count,
+        feature_names,
+    )
+    threshold_results = []
+    for threshold in (0.01, 0.02, 0.05):
+        threshold_model = fit_model(scaled, 42, threshold, n_jobs=1)
+        threshold_results.append(
+            (threshold, sum(label == -1 for label in threshold_model.predict(scaled)))
+        )
 
     for index, row in enumerate(observations):
         deviations = {
@@ -196,11 +259,25 @@ def main() -> None:
         "- The model labels the highest-scoring 2% of the full historical sample as review candidates. Scores are relative to this archive and can change if the period or threshold changes.",
         "- The displayed driver is the feature with the largest absolute median/MAD robust z-score for that month. It is a descriptive clue, not a causal attribution.",
         "",
+        "## Sensitivity checks",
+        "",
+        "These checks measure in-sample ranking stability only; there are no labeled events for predictive validation.",
+        "",
+        f"- Changing the contamination threshold to 1%, 2%, and 5% flags {', '.join(f'{count} of {len(observations)} at {threshold:.0%}' for threshold, count in threshold_results)}. The threshold changes the review-list size; it does not add outcome labels.",
+        f"- Re-fitting with random seeds 0, 17, 42, and 99 retains {', '.join(f'{overlap}/{flagged_count}' for _seed, _count, overlap in seed_results)} of the default top-ranked months, respectively.",
+        "- Dropping one feature at a time retains these counts from the default top-ranked set:",
+    ]
+    for feature_name, count, overlap in feature_results:
+        lines.append(f"  - Without `{feature_name}`: {overlap}/{count}.")
+    lines.extend(
+        [
+        "",
         "## Highest-ranked review candidates",
         "",
         "| Month | Score percentile | Largest feature deviation | Current value | Full-period median |",
         "|---|---:|---|---:|---:|",
-    ]
+        ]
+    )
     for row in outlier_rows[:10]:
         month_text = f"{int(row['year'])}-{int(row['month']):02d}"
         driver = str(row["driver"])

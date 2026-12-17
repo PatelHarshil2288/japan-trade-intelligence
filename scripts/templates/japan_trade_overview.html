@@ -11,17 +11,20 @@
       --paper: #f4f1eb;
       --surface: #fbfaf7;
       --ink: #18232b;
-      --muted: #67747c;
+      --muted: #5f6b73;
       --line: #d8d8d0;
       --navy: #1e526d;
-      --vermillion: #bf553f;
-      --gold: #bd8b3d;
+      --vermillion: #a84434;
+      --gold: #92651f;
       --soft-blue: #e5edf0;
       --soft-red: #f2e6e0;
       --radius: 18px;
     }
     * { box-sizing: border-box; }
     html { background: var(--paper); }
+    .skip-link { position: absolute; z-index: 10; top: 8px; left: 8px; padding: 9px 12px; transform: translateY(-160%); background: var(--ink); color: #fff; }
+    .skip-link:focus { transform: translateY(0); }
+    :focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
     body {
       margin: 0;
       background: var(--paper);
@@ -157,7 +160,7 @@
     .product-code { display: inline-block; margin-right: 7px; color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: .02em; }
     .product-description { display: inline; color: var(--muted); }
     .product-value { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .product-share { margin-left: 5px; color: #899195; font-size: 10px; }
+    .product-share { margin-left: 5px; color: var(--muted); font-size: 10px; }
     .product-track { height: 5px; overflow: hidden; background: #e9e8e1; border-radius: 8px; }
     .product-fill { height: 100%; border-radius: inherit; }
     .product-note { margin: 16px 0 0; color: var(--muted); font-size: 11px; }
@@ -176,7 +179,7 @@
     .movement-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; font-size: 12px; }
     .movement-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .movement-values { flex: 0 0 auto; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
-    .movement-share { margin-left: 5px; color: #899195; font-size: 10px; }
+    .movement-share { margin-left: 5px; color: var(--muted); font-size: 10px; }
     .movement-track { height: 5px; overflow: hidden; background: #e9e8e1; border-radius: 8px; }
     .movement-fill { height: 100%; border-radius: inherit; }
     .movement-empty { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
@@ -291,10 +294,19 @@
     @media (prefers-reduced-motion: no-preference) {
       .metric-value, .bar-fill { transition: width 180ms ease, color 180ms ease; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <main class="shell">
+  <a class="skip-link" href="#dashboard-main">Skip to dashboard content</a>
+  <main id="dashboard-main" class="shell" tabindex="-1">
     <header class="topbar">
       <div class="brand"><span class="brand-mark" aria-hidden="true">日</span><span>JAPAN TRADE INTELLIGENCE</span></div>
       <div class="archive-tag">Historical archive · 1988–2020</div>
@@ -424,7 +436,7 @@
         <div>
           <span class="panel-kicker">06 / Generative AI · local API</span>
           <h2 id="copilot-heading">Ask the trade archive</h2>
-          <p class="panel-subtitle">Answers use the selected year and selected period comparison, with source labels · OpenAI Responses API · GPT-6 Luna by default · each question may incur API charges</p>
+          <p class="panel-subtitle">Optional local-only copilot; it is not available to visitors on the published Pages site. Answers use selected trade evidence and source labels. This release uses machine learning and generative AI, not deep learning. Each question may incur API charges.</p>
         </div>
       </div>
       <p id="copilot-empty" class="copilot-empty">Choose a question starter or write your own. Starters fill the question field; they do not submit it.</p>
@@ -592,8 +604,9 @@
     <details class="method">
       <summary>Definitions, source and historical limits</summary>
       <p>Values are nominal yen. The source unit is JPY 1,000, rounded down; charts convert to trillion yen. Exports are FOB and imports are CIF. Partner means final destination for exports and country of origin for imports. Annual totals include all records, including the three special customs codes identified in the project’s annual analysis. Product trends are held for a separate HS concordance review. The archive ends in December 2020 and is not a current-market view.</p>
-      <p>Source definitions: <a href="https://www.customs.go.jp/toukei/sankou/howto/gaiyou_e.htm" target="_blank" rel="noreferrer">Japan Customs trade-statistics methodology</a> · <a href="https://www.customs.go.jp/toukei/sankou/howto/faq.htm" target="_blank" rel="noreferrer">Japan Customs FAQ</a>.</p>
-      <p>Country boundaries: <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/" target="_blank" rel="noreferrer">Natural Earth 1:50m Admin-0 countries</a>. Its default boundary depiction is de facto, so this map is an analytical overview, not a legal boundary reference. Partner codes are linked through the repository country-code reference, normalized name matches, and an explicit alias list. Unmatched codes are excluded from the map and included in the coverage note. Map colors use a logarithmic scale.</p>
+      <p>Source definitions: <a href="https://www.customs.go.jp/toukei/sankou/howto/gaiyou_e.htm" target="_blank" rel="noreferrer">Japan Customs trade-statistics methodology</a> · <a href="https://www.customs.go.jp/toukei/sankou/howto/faq.htm" target="_blank" rel="noreferrer">Japan Customs FAQ</a> · <a href="https://www.customs.go.jp/toukei/info/tsdl_e.htm" target="_blank" rel="noreferrer">official data download page</a>. The Japan Customs website applies Public Data License 1.0 unless a different right is indicated; see its <a href="https://www.customs.go.jp/copyright_e.htm" target="_blank" rel="noreferrer">content-use notice</a>.</p>
+      <p>Country boundaries: <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/" target="_blank" rel="noreferrer">Natural Earth 1:50m Admin-0 countries</a>. Natural Earth states that its vector and raster data are public domain in its <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noreferrer">terms of use</a>. Its default boundary depiction is de facto, so this map is an analytical overview, not a legal boundary reference. Partner codes are linked through the repository country-code reference, normalized name matches, and an explicit alias list. Unmatched codes are excluded from the map and listed in the coverage details. Map colors use a logarithmic scale.</p>
+      <p><a href="69_trade_overview_data_contract_draft.md">Data contract and source-provenance notes</a> · <a href="../README.md">Project setup and release instructions</a>. The original source query, retrieval date, and revision identifier remain unknown; the contract records SHA-256 hashes for the current local files.</p>
       <details><summary>Bundled map-library licenses</summary>
         <p>d3-array v3.2.4 and d3-geo v3.1.1 are bundled locally.</p>
         <pre>Copyright 2010-2023 Mike Bostock
@@ -760,7 +773,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
       const coverage = mapMode === "exports" ? snapshot.exportCoveragePct : snapshot.importCoveragePct;
       const direction = mapMode === "exports" ? "export value" : "import value";
       const directionCodeCount = snapshot.mappedPartnerCodes[mapMode];
-      document.getElementById("map-note").textContent = `Mapped coverage: ${coverage.toFixed(1)}% of annual ${direction}; ${directionCodeCount} mapped partner codes with positive ${direction} are shaded. ${DATA.unmappedPartnerCodeCount} of ${DATA.partnerCodeCount} archive partner codes lack a country-geometry match and are excluded from the map.`;
+      document.getElementById("map-note").textContent = `Mapped coverage: ${coverage.toFixed(3)}% of annual ${direction}; ${directionCodeCount} mapped partner codes with positive ${direction} are shaded. ${DATA.unmappedPartnerCodeCount} of ${DATA.partnerCodeCount} archive partner codes lack a country-geometry match and are excluded from the map.`;
       document.getElementById("map-unmatched-list").textContent = DATA.unmappedPartnerCodes.map(row => `${row.code}: ${row.name}`).join(" · ");
 
       if (!partnerMapInitialized) {
@@ -1610,6 +1623,13 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
     async function checkCopilotStatus() {
       const status = document.getElementById("copilot-status");
       const submit = document.getElementById("copilot-submit");
+      const localHosts = new Set(["127.0.0.1", "localhost", "[::1]"]);
+      if (location.protocol !== "http:" || !localHosts.has(location.hostname.toLowerCase())) {
+        copilotApiReady = false;
+        submit.disabled = true;
+        status.textContent = "The copilot is local-only and is unavailable on this static or file-based dashboard.";
+        return;
+      }
       try {
         const response = await fetch("/api/status", { cache: "no-store" });
         if (!response.ok) throw new Error("Local status route is unavailable.");

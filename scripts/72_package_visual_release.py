@@ -42,37 +42,171 @@ class HtmlLinks(HTMLParser):
         self.hrefs.extend(value for key, value in attrs if key == "href" and value)
 
 
-def write_release_readme() -> None:
-    readme = """# Japan Trade Intelligence — visual release
+class AccessibilityAudit(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.lang = ""
+        self.ids: list[str] = []
+        self.programmatic_focus_targets: set[str] = set()
+        self.label_targets: set[str] = set()
+        self.skip_targets: list[str] = []
+        self.controls_without_names: list[str] = []
+        self.button_stack: list[tuple[dict[str, str | None], list[str]]] = []
+        self.button_errors: list[str] = []
+        self.main_count = 0
+        self.h1_count = 0
+        self.label_depth = 0
 
-Interactive historical dashboards and the notes needed to interpret them.
+    def handle_starttag(self, tag: str, raw_attrs: list[tuple[str, str | None]]) -> None:
+        attrs = dict(raw_attrs)
+        if tag == "html":
+            self.lang = attrs.get("lang") or ""
+        if attrs.get("id"):
+            self.ids.append(attrs["id"])
+            if attrs.get("tabindex") == "-1":
+                self.programmatic_focus_targets.add(attrs["id"])
+        if tag == "main":
+            self.main_count += 1
+        if tag == "h1":
+            self.h1_count += 1
+        if tag == "label":
+            self.label_depth += 1
+            if attrs.get("for"):
+                self.label_targets.add(attrs["for"])
+        if tag == "a" and "skip-link" in (attrs.get("class") or "").split():
+            self.skip_targets.append(attrs.get("href") or "")
+        if tag in {"input", "select", "textarea"}:
+            has_name = any(attrs.get(key) for key in ("aria-label", "aria-labelledby", "title"))
+            has_label = bool(attrs.get("id") in self.label_targets or self.label_depth)
+            if not has_name and not has_label:
+                self.controls_without_names.append(tag)
+        if tag == "button":
+            self.button_stack.append((attrs, []))
 
-## Open the dashboards
+    def handle_data(self, data: str) -> None:
+        for _attrs, pieces in self.button_stack:
+            pieces.append(data)
 
-Open `reports/index.html` in a current desktop or mobile browser. The charts and map work from the standalone files. The archive covers January 1988 through December 2020; values are nominal, not inflation-adjusted.
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "label" and self.label_depth:
+            self.label_depth -= 1
+        if tag == "button" and self.button_stack:
+            attrs, pieces = self.button_stack.pop()
+            has_name = any(
+                attrs.get(key)
+                for key in ("aria-label", "aria-labelledby", "title", "data-title")
+            ) or "".join(pieces).strip()
+            if not has_name:
+                self.button_errors.append("button")
 
-## Optional AI copilot
 
-The overview works without an API key. To run its local copilot server, use Python 3.10 or newer from this folder:
+def _hex_rgb(value: str) -> tuple[float, float, float]:
+    value = value.removeprefix("#")
+    return tuple(int(value[index:index + 2], 16) / 255 for index in (0, 2, 4))
 
-```powershell
-python scripts/69_trade_insight_server.py
-```
 
-Then open `http://127.0.0.1:8765/`. The copilot stays disabled without `OPENAI_API_KEY`. Set a key in your own shell before starting the server to enable model answers; requests may incur API charges. The server binds to loopback and the key stays on the server.
+def _relative_luminance(value: str) -> float:
+    channels = [
+        channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4
+        for channel in _hex_rgb(value)
+    ]
+    return sum(channel * weight for channel, weight in zip(channels, (0.2126, 0.7152, 0.0722)))
 
-## Contents and limits
 
-- `reports/index.html` — landing page
-- `reports/japan_trade_overview_1988_2020.html` — 33-year overview
-- `reports/semiconductor_trade_dashboard_2017_2020.html` — semiconductor case study
-- `reports/` — supporting findings, quality checks, model card, data contract, and audit
-- `scripts/69_trade_insight_server.py` — optional local copilot server
-- `scripts/70_run_full_project.py` — full-repository runner reference
+def _contrast_ratio(foreground: str, background: str) -> float:
+    first = _relative_luminance(foreground)
+    second = _relative_luminance(background)
+    return (max(first, second) + 0.05) / (min(first, second) + 0.05)
 
-This compact package contains the finished visual outputs and supporting reports. It does not include the raw trade archive, databases, virtual environment, or per-script execution logs. Reproducing the analysis requires the full repository and its source data. HS relationship-label discrepancies and classification-vintage limits are documented in `reports/71_project_completion_audit.md`.
-"""
-    (BUNDLE / "README.md").write_text(readme, encoding="utf-8")
+
+def _css_color(css: str, token: str) -> str:
+    match = re.search(rf"{re.escape(token)}\s*:\s*(#[0-9a-fA-F]{{6}})\s*;", css)
+    if not match:
+        raise ValueError(f"Missing six-digit CSS color token {token}.")
+    return match.group(1)
+
+
+def validate_accessible_document(path: Path) -> int:
+    parser = AccessibilityAudit()
+    parser.feed(path.read_text(encoding="utf-8"))
+    errors = []
+    if parser.lang != "en":
+        errors.append("missing <html lang=\"en\">")
+    if parser.main_count != 1:
+        errors.append(f"expected one main landmark, found {parser.main_count}")
+    if parser.h1_count != 1:
+        errors.append(f"expected one h1, found {parser.h1_count}")
+    if len(parser.ids) != len(set(parser.ids)):
+        errors.append("duplicate id attributes")
+    if not parser.skip_targets or any(
+        not target.startswith("#")
+        or target[1:] not in parser.ids
+        or target[1:] not in parser.programmatic_focus_targets
+        for target in parser.skip_targets
+    ):
+        errors.append("skip link is missing or does not point to a focusable target")
+    if parser.controls_without_names:
+        errors.append(f"unlabeled form controls: {parser.controls_without_names}")
+    if parser.button_errors:
+        errors.append(f"buttons without accessible names: {parser.button_errors}")
+    if errors:
+        raise ValueError(f"Accessibility smoke check failed for {path.name}: {'; '.join(errors)}")
+    return 1
+
+
+def validate_text_contrast(path: Path, tokens: tuple[str, ...], backgrounds: tuple[str, ...]) -> int:
+    css = path.read_text(encoding="utf-8")
+    foregrounds = {token: _css_color(css, token) for token in tokens}
+    background_colors = {token: _css_color(css, token) for token in backgrounds}
+    failures = [
+        f"{foreground} on {background} ({_contrast_ratio(color, bg):.2f}:1)"
+        for foreground, color in foregrounds.items()
+        for background, bg in background_colors.items()
+        if _contrast_ratio(color, bg) < 4.5
+    ]
+    if failures:
+        raise ValueError(f"Text contrast check failed for {path.name}: {', '.join(failures)}")
+    return len(foregrounds) * len(background_colors)
+
+
+def validate_explicit_contrast(pairs: tuple[tuple[str, str], ...]) -> int:
+    failures = [
+        f"{foreground} on {background} ({_contrast_ratio(foreground, background):.2f}:1)"
+        for foreground, background in pairs
+        if _contrast_ratio(foreground, background) < 4.5
+    ]
+    if failures:
+        raise ValueError(f"Text contrast check failed: {', '.join(failures)}")
+    return len(pairs)
+
+
+def validate_accessibility() -> tuple[int, int]:
+    overview = REPORTS / "japan_trade_overview_1988_2020.html"
+    landing = REPORTS / "index.html"
+    semiconductor = REPORTS / "semiconductor_trade_dashboard_2017_2020.html"
+    documents = sum(
+        validate_accessible_document(path)
+        for path in (landing, overview, semiconductor)
+    )
+    contrast_pairs = validate_text_contrast(
+        overview,
+        ("--ink", "--muted", "--navy", "--vermillion", "--gold"),
+        ("--paper", "--surface"),
+    )
+    contrast_pairs += validate_text_contrast(
+        landing,
+        ("--ink", "--muted", "--navy", "--blue", "--red", "--gold"),
+        ("--paper", "--card"),
+    )
+    contrast_pairs += validate_explicit_contrast(
+        tuple(
+            (foreground, background)
+            for foreground in ("#17242d", "#4f5c64", "#315f79")
+            for background in ("#f2efe8", "#fbfaf6", "#e8e5de")
+        )
+        + (("#ffffff", "#101d2a"),)
+    )
+    return documents, contrast_pairs
 
 
 def copy_release_files() -> None:
@@ -89,7 +223,8 @@ def copy_release_files() -> None:
             raise FileNotFoundError(script)
         shutil.copy2(script, BUNDLE / "scripts" / script.name)
 
-    write_release_readme()
+    shutil.copy2(ROOT / "README.md", BUNDLE / "README.md")
+    shutil.copy2(ROOT / "requirements.txt", BUNDLE / "requirements.txt")
 
 
 def validate_local_links() -> int:
@@ -240,6 +375,7 @@ def smoke_test_pages_site() -> str:
 
 
 def main() -> None:
+    accessibility_documents, contrast_pairs = validate_accessibility()
     copy_release_files()
     link_count = validate_local_links()
     pages_link_count = build_pages_site()
@@ -252,6 +388,10 @@ def main() -> None:
     print(f"Files included: {file_count}")
     print(f"Local document links checked: {link_count}")
     print(f"Pages site: {PAGES_SITE} ({pages_link_count} local links checked)")
+    print(
+        f"Accessibility smoke checks: PASS ({accessibility_documents} documents, "
+        f"{contrast_pairs} theme contrast pairs)."
+    )
     print("Archive integrity: PASS")
     print(server_result)
     print(pages_result)

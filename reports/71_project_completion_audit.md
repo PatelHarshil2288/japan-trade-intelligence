@@ -1,9 +1,9 @@
 # Japan Trade Intelligence — completion audit
 
-**Audit date:** 16 December 2026
+**Audit date:** 17 December 2026
 
 **Archive period:** January 1988–December 2020  
-**Overall result:** complete; all numbered analysis and build scripts passed after the repairs below.
+**Overall result:** the 16 December baseline run passed. The 17 December follow-up rebuild was stopped before the WCO/UN Comtrade reference-processing stages because written reuse permission is not documented; the current release is not cleared for a fresh full rebuild or publication.
 
 ## Delivered project
 
@@ -15,15 +15,15 @@
 - [Data contract and interpretation rules](69_trade_overview_data_contract_draft.md)
 - [One-command pipeline runner](../scripts/70_run_full_project.py)
 - Shareable visual release, produced at the end of the full pipeline
-- Pages-ready site build and manually triggered deployment workflow
+- Pages-ready site build and GitHub Actions deployment workflow with main-branch path filters and manual dispatch
 
 The historical dashboard covers 33 years and includes annual exports, imports and balance; partner rankings and geographic coverage; seasonality; concentration; selected-year HS6 snapshots; a two-year comparison with an all-partner CSV export; a deterministic comparison brief; retrospective anomaly signals; and an optional evidence-bounded AI copilot.
 
 ## Script execution
 
-All numbered analysis and build scripts from `00` through `68` were executed in dependency order. Script `69` was started separately for a local health check. The table summarizes the final execution state; the `.bak` files in `scripts/` are archival copies and were not run.
+The table below records the previous complete run on 16 December; the `.bak` files in `scripts/` are archival copies and were not run. A follow-up run began on 17 December: scripts `00–21` passed, then execution was stopped as script `22` began processing local WCO and UN Comtrade reference files. No fresh package or deployment was produced from that run.
 
-| Scripts | Final result | Notes |
+| Scripts | 16 December baseline | Notes |
 |---|---|---|
 | `00–04` | PASS | Environment, source inspection, record checks and existing Parquet validation |
 | `05–19` | PASS | Data quality, quantity, annual, monthly, country, partner and product analyses |
@@ -69,7 +69,7 @@ It writes per-script logs to `logs/project_runs/` and a fresh execution report t
 7. **Reproducibility and presentation.** Added a project-wide runner, repository dependency manifest, this completion audit, and a standalone landing page linking both dashboards and their methods.
 8. **Spreadsheet compatibility notices.** Scripts `20`, `21`, and `36` now select the Excel engine explicitly by workbook format; this also fixed `BadZipFile` messages caused by reading legacy `.xls` files with OpenPyXL. Script `47` no longer uses deprecated in-place `drop`. All four scripts were rerun and passed without warnings or errors.
 9. **Single-command handoff.** Script `70` now runs the complete pipeline through script `72`, which builds and validates the shareable ZIP after both dashboards are generated.
-10. **Deployment preparation.** Script `72` also creates a root-indexed Pages artifact. The repository includes a manual GitHub Actions workflow; publishing still requires selecting GitHub Actions as the Pages source and triggering that workflow.
+10. **Deployment preparation.** Script `72` also creates a root-indexed Pages artifact. The GitHub Actions workflow deploys on matching changes to `main` and remains manually dispatchable. Its path filters include the root README and requirements, reports, scripts `64`, `67`, `68`, `69`, `70`, `72`, and `scripts/templates/**` plus `scripts/vendor/**`.
 
 ## Review items and interpretation limits
 
@@ -83,3 +83,41 @@ It writes per-script logs to `logs/project_runs/` and a fresh execution report t
 ## Runtime and dependencies
 
 The audited environment used Python 3.14.3 with DuckDB 2.0.1, pandas 3.1.2, Polars 2.2.0, NumPy 2.5.5, PyArrow 26.0.1, SciPy 1.18.1, scikit-learn 1.10.0, Plotly 7.2.0, OpenPyXL 3.1.5 and python-calamine 0.10.0. Versions are pinned in `requirements.txt`.
+
+## Follow-up audit — 17 December 2026
+
+The public historical release remains static. The follow-up changes improve accessibility, source transparency, and documented model review; they do not enable public AI hosting or refresh the historical archive.
+
+### Accessibility and release checks
+
+- Added skip links with focusable main landmarks, visible keyboard focus, and text-color adjustments to the landing page and historical overview.
+- Added document language/title/landmarks, a named chart group, a chart description, and expandable HTML data tables to the semiconductor dashboard. Long country labels are shortened only in chart axes; tables retain full country names and values.
+- A browser text-color scan found no visible text contrast failures on the refreshed overview or semiconductor page. The packaging check independently validates the selected text-theme foreground/background pairs and checks language, main/h1, focusable skip targets, duplicate IDs, accessible form controls, and named buttons. These are targeted smoke checks, not a full WCAG certification.
+- Keyboard checks confirmed that skip links move focus to main content, the year slider reaches 1988 and 2020 with Home/End, and the balance toggle responds to Enter.
+- The overview comparison download was inspected without saving a file: the CSV had the expected 15-column header and 477 rows for the 1988–2020 comparison (four annual measures and 473 partner-direction changes).
+- Page-level horizontal overflow was absent at 320px and 390px CSS viewports for both dashboards. The semiconductor report's expandable table exposed 75 country/HS6 rows with a caption and column-scoped headers.
+- A follow-up browser check changed the overview year slider from 2020 to 1988 and confirmed the selected-year totals updated; changing the comparison year from 2020 to 2019 updated the comparison values and evidence summary. Opening the dashboard as a local file had attempted `file:///D:/api/status`; the overview now checks copilot status only on loopback HTTP. Reloading the file produced no new failed requests or console errors, and the copilot submit button remained disabled.
+- No full assistive-technology session or cross-browser matrix was run; those remain release checks before claiming broad accessibility/browser coverage.
+
+### Model sensitivity
+
+The model card now includes reproducible in-sample sensitivity probes. At thresholds 1%, 2%, and 5%, the Isolation Forest flags 4, 8, and 20 of 384 months. Across seeds 0, 17, 42, and 99, the default eight-month set overlaps by 6, 8, 8, and 7 months. Leave-one-feature-out runs retain 5/8 without export growth, 6/8 without import growth, 7/8 without balance share, and 5/8 without balance-share change. These are ranking-stability checks only; no labeled-event or predictive validation is available.
+
+### Provenance, licensing, and operational limits
+
+- The data contract now links the Japan Customs data-download, methodology, FAQ, and content-use pages, and Natural Earth's public-domain terms. Japan Customs states that Public Data License 1.0 applies unless otherwise indicated.
+- The raw folder contains only the ignored CSV and SQLite archive, with no acquisition manifest or download log. Their current SHA-256 hashes are recorded in the data contract; the source query/table, retrieval date, and revision identifier remain unknown. File modification times were not used as provenance.
+- WCO's official copyright notice prohibits reproduction or modification without prior written authorization, with limited permission for non-commercial quotation with attribution. No workbook-specific license or written authorization was found; the source workbooks are excluded from the visual release.
+- UN Comtrade's license agreement and data-use policy restrict redistribution/publication without permission. The local HS code-list CSVs are not included in the visual release; confirm permission before any release starts reproducing their contents.
+- The full runner now blocks before scripts `20–66` unless `TRADE_REFERENCE_DATA_AUTHORIZED=1` is set after verifying that written permission covers local processing and intended outputs. This guard does not itself grant permission; replacement suitably licensed references are an alternative.
+- Script `25` is updated to mark relationship-label discrepancies as unresolved, but the output was not regenerated in the follow-up run. No valid exceptions or corrections were confirmed in the prior review.
+- No root-level code license was added. The repository does not assert an open-source or public-domain grant; a maintainer must make that separate licensing decision.
+- The overview map exposes its unmatched code list and coverage note. Two partners are explicitly mapped to their own distinct geometries—“The West Bank and Gaza Strip” to Palestine and “Pitcairn (UK)” to Pitcairn Islands. The remaining 18 codes stay unmapped after individual review rather than being combined with sovereign states or partial geometries. Coverage is displayed to three decimal places: at the default 2020 view, mapped values account for 99.971% of exports and 99.997% of imports; across 1988–2020, annual coverage ranges from 99.670% to 99.979% for exports and 99.750% to 99.999% for imports.
+- The AI copilot remains local-only. This workspace has no configured public hosting account, service secrets, allowed production origin, or spend controls. The loopback server must not be exposed directly; a public deployment remains blocked on those operational prerequisites.
+- A fresh no-key smoke test started script `69` on an ephemeral loopback port: `/api/status` returned `ready=false`, the landing page returned HTTP 200, and no model request was made. The shared browser tab on port `8765` is only a stale page; its status request gets connection refused because no service is running there now.
+- The 1988–2020 cutoff remains the declared scope, not a data-freshness defect.
+- The follow-up rebuild did not reach package creation. The existing ZIP and Pages build therefore remain stale for the source changes, and no push, merge, or deployment should happen until rights are cleared and a fresh release passes validation.
+
+### Audience and narrative focus
+
+The primary reader is a trade analyst or business reader interested in export/import/balance trends, partner and product mix, unusual historical months, and selected two-year comparisons. The proposed next narrative should guide readers through the 1988 baseline, 2000s expansion, 2008–09 movement, 2011–14 balance shift, and the archive endpoint in 2020. These are descriptive waypoints, not causal explanations; story-mode implementation is a later design phase. A shareable URL that preserves the selected year and comparison pair is a candidate signature interaction; it is deferred rather than added to this release.

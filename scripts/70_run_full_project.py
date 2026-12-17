@@ -22,6 +22,8 @@ SCRIPTS = ROOT / "scripts"
 LOG_ROOT = ROOT / "logs" / "project_runs"
 REPORT = ROOT / "reports" / "71_project_execution_report.md"
 PIPELINE_ORDER = [*range(67), 68, 67, 72]
+REFERENCE_RIGHTS_ENV = "TRADE_REFERENCE_DATA_AUTHORIZED"
+REFERENCE_PROCESSING_RANGE = range(20, 67)
 
 
 def find_script(number: int) -> Path:
@@ -141,7 +143,7 @@ def write_report(
         f"Scope: {scope}",
         f"Overall result: **{overall}**",
         "",
-        "Scripts run in dependency order. Script 68 is included before script 67 when the overview build is selected. Script 72 packages the completed dashboards after they build. Script 69 is started briefly for a loopback health check when script 67 runs, with `OPENAI_API_KEY` removed; no model request is sent.",
+        "Scripts and preflight checks are listed in dependency order. Script 68 is included before script 67 when the overview build is selected. Script 72 packages the completed dashboards after they build. Script 69 is started briefly for a loopback health check when script 67 runs, with `OPENAI_API_KEY` removed; no model request is sent.",
         "",
         "The full project inspection, validation results, repairs and interpretation limits are in the [completion audit](71_project_completion_audit.md).",
         "",
@@ -189,6 +191,34 @@ def main() -> int:
     scope = f"scripts {args.start_at:02d}–{args.through:02d}"
     if args.start_at == 0 and args.through == 72:
         scope = "full pipeline (analysis scripts 00–68, release package 72)"
+
+    if (
+        any(number in REFERENCE_PROCESSING_RANGE for number in selected_order)
+        and os.environ.get(REFERENCE_RIGHTS_ENV) != "1"
+    ):
+        run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+        log_dir = LOG_ROOT / run_id
+        log_dir.mkdir(parents=True, exist_ok=True)
+        log_name = "reference_data_rights_preflight.log"
+        message = (
+            "BLOCKED: scripts 20-66 process or depend on WCO/UN Comtrade "
+            "reference material. Confirm that written permission covers local "
+            "processing and intended outputs before setting "
+            f"{REFERENCE_RIGHTS_ENV}=1."
+        )
+        (log_dir / log_name).write_text(message + "\n", encoding="utf-8")
+        rows = [
+            {
+                "name": "reference data rights preflight",
+                "status": "BLOCKED",
+                "seconds": 0.0,
+                "log": log_name,
+            }
+        ]
+        write_report(run_id, rows, "BLOCKED", scope)
+        print(message, file=sys.stderr)
+        print(f"See {REPORT} and {log_dir}.", file=sys.stderr)
+        return 2
 
     run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
     log_dir = LOG_ROOT / run_id
