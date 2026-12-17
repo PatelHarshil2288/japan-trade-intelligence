@@ -735,7 +735,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
       renderProductList("import-products", products.imports, "import");
       document.getElementById("product-note").textContent = products.descriptionsAvailable
         ? `Snapshot for ${selectedYear} using ${products.edition} product descriptions. Product totals exclude the three special customs codes. Rankings are not a cross-year product comparison.`
-        : `Snapshot for ${selectedYear}. Product codes are shown as recorded because this repository does not contain a matching HS description reference for this vintage. Product totals exclude the three special customs codes.`;
+        : `Snapshot for ${selectedYear}. Product codes are shown as recorded; matching descriptions are not included in this view. Product totals exclude the three special customs codes.`;
       drawTrend();
       drawPartnerMap();
       drawConcentration();
