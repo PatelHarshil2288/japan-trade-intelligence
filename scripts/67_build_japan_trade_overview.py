@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import re
@@ -29,6 +30,14 @@ def optional_float(value: str | None) -> float | None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--without-reference-descriptions",
+        action="store_true",
+        help="Build product snapshots from customs codes without classification descriptions.",
+    )
+    args = parser.parse_args()
+
     annual_source = read_csv(AGGREGATES / "11_annual_trade_intelligence.csv")
     annual = []
     for row in annual_source:
@@ -273,10 +282,12 @@ def main() -> None:
     # HS editions change over time. Show a selected-year snapshot with labels
     # from that year's edition; do not imply a single comparable HS6 history.
     hs_editions = [1992, 1996, 2002, 2007, 2012, 2017]
-    descriptions = {
-        (int(row["hs_edition"]), row["hs6_code"]): row["description"]
-        for row in read_csv(AGGREGATES / "22_hs_classification_codes.csv")
-    }
+    descriptions = {}
+    if not args.without_reference_descriptions:
+        descriptions = {
+            (int(row["hs_edition"]), row["hs6_code"]): row["description"]
+            for row in read_csv(AGGREGATES / "22_hs_classification_codes.csv")
+        }
     product_rows: dict[int, list[dict[str, str]]] = defaultdict(list)
     for row in read_csv(AGGREGATES / "17_hs6_trade_annual.csv"):
         product_rows[int(row["year"])].append(row)
@@ -307,7 +318,7 @@ def main() -> None:
 
         product_snapshots[str(year)] = {
             "edition": f"HS {edition}" if edition is not None else "Pre-1992 code vintage",
-            "descriptionsAvailable": edition is not None,
+            "descriptionsAvailable": edition is not None and not args.without_reference_descriptions,
             "exports": top_products("export_value", total_exports),
             "imports": top_products("import_value", total_imports),
         }

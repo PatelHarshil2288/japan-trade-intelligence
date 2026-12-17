@@ -35,10 +35,10 @@ def find_script(number: int) -> Path:
     return matches[0]
 
 
-def run_script(script: Path, log_path: Path) -> tuple[int, float]:
+def run_script(script: Path, log_path: Path, command: list[str]) -> tuple[int, float]:
     started = time.perf_counter()
     process = subprocess.Popen(
-        [sys.executable, str(script)],
+        command,
         cwd=ROOT,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
@@ -143,7 +143,7 @@ def write_report(
         f"Scope: {scope}",
         f"Overall result: **{overall}**",
         "",
-        "Scripts and preflight checks are listed in dependency order. Script 68 is included before script 67 when the overview build is selected. Script 72 packages the completed dashboards after they build. Script 69 is started briefly for a loopback health check when script 67 runs, with `OPENAI_API_KEY` removed; no model request is sent.",
+        "Scripts and preflight checks are listed in dependency order. Script 68 is included before script 67 when the overview build is selected. Script 72 packages the completed dashboards only in the full pipeline. Script 69 is started briefly for a loopback health check when script 67 runs, with `OPENAI_API_KEY` removed; no model request is sent.",
         "",
         "The full project inspection, validation results, repairs and interpretation limits are in the [completion audit](71_project_completion_audit.md).",
         "",
@@ -154,16 +154,17 @@ def write_report(
         lines.append(
             f"| `{row['name']}` | **{row['status']}** | {row['seconds']:.1f} | `../logs/project_runs/{run_id}/{row['log']}` |"
         )
-    lines.extend(
-        [
-            "",
-            "Generated dashboards:",
-            "",
-            "- `japan_trade_overview_1988_2020.html` — historical overview",
-            "- `semiconductor_trade_dashboard_2017_2020.html` — semiconductor drilldown",
-            "",
-        ]
-    )
+    generated_dashboards = []
+    if any(str(row["name"]).startswith("67_") for row in rows):
+        generated_dashboards.append(
+            "- `japan_trade_overview_1988_2020.html` — historical overview"
+        )
+    if any(str(row["name"]).startswith("64_") for row in rows):
+        generated_dashboards.append(
+            "- `semiconductor_trade_dashboard_2017_2020.html` — semiconductor drilldown"
+        )
+    if generated_dashboards:
+        lines.extend(["", "Generated dashboards:", "", *generated_dashboards, ""])
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text("\n".join(lines), encoding="utf-8")
 
@@ -177,20 +178,32 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start-at", type=int, default=0, help="First numbered script to run (default: 0).")
     parser.add_argument("--through", type=int, default=72, help="Last numbered build script to run (default: 72).")
+    parser.add_argument(
+        "--customs-overview-only",
+        action="store_true",
+        help="Rebuild the Japan Customs overview without reference-data stages or release packaging.",
+    )
     args = parser.parse_args()
     if args.start_at < 0 or args.through > 72 or args.start_at > args.through:
         parser.error("Use a range from 0 through 72, with start-at <= through.")
 
-    selected_order = [
-        number for number in PIPELINE_ORDER
-        if args.start_at <= number <= args.through
-    ]
+    if args.customs_overview_only:
+        if args.start_at != 0 or args.through != 72:
+            parser.error("--customs-overview-only cannot be combined with --start-at or --through.")
+        selected_order = [*range(20), 68, 67]
+    else:
+        selected_order = [
+            number for number in PIPELINE_ORDER
+            if args.start_at <= number <= args.through
+        ]
     if 67 in selected_order and 68 not in selected_order:
         selected_order.insert(selected_order.index(67), 68)
 
     scope = f"scripts {args.start_at:02d}–{args.through:02d}"
     if args.start_at == 0 and args.through == 72:
         scope = "full pipeline (analysis scripts 00–68, release package 72)"
+    if args.customs_overview_only:
+        scope = "Japan Customs overview refresh (scripts 00–19, 68, 67; no reference stages or package)"
 
     if (
         any(number in REFERENCE_PROCESSING_RANGE for number in selected_order)
@@ -228,8 +241,11 @@ def main() -> int:
     for number in selected_order:
         script = find_script(number)
         log_name = f"{script.stem}.log"
+        command = [sys.executable, str(script)]
+        if args.customs_overview_only and number == 67:
+            command.append("--without-reference-descriptions")
         print(f"\n=== RUN {script.name} ===", flush=True)
-        return_code, elapsed = run_script(script, log_dir / log_name)
+        return_code, elapsed = run_script(script, log_dir / log_name, command)
         status = "PASS" if return_code == 0 else f"FAIL ({return_code})"
         rows.append(
             {"name": script.name, "status": status, "seconds": elapsed, "log": log_name}

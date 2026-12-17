@@ -89,6 +89,14 @@ To rebuild just the historical overview and model outputs:
 .\.venv\Scripts\python.exe scripts\67_build_japan_trade_overview.py
 ```
 
+To refresh the historical overview without running the WCO/UN Comtrade reference stages:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\70_run_full_project.py --customs-overview-only
+```
+
+This mode reruns scripts `00–19`, then rebuilds the anomaly signals and overview with HS6 codes but without classification descriptions. It does not rebuild the semiconductor dashboard or release package, and is not by itself a publishable release.
+
 The warehouse builder validates an existing Parquet file without overwriting it. It converts the raw CSV only if the Parquet output is absent.
 
 ## Optional AI copilot

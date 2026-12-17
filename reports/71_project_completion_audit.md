@@ -3,7 +3,7 @@
 **Audit date:** 17 December 2026
 
 **Archive period:** January 1988–December 2020  
-**Overall result:** the 16 December baseline run passed. The 17 December follow-up rebuild was stopped before the WCO/UN Comtrade reference-processing stages because written reuse permission is not documented; the current release is not cleared for a fresh full rebuild or publication.
+**Overall result:** the 16 December baseline run passed. A separated Japan Customs overview refresh also passed on 17 December without running WCO/UN Comtrade reference stages; it rebuilds only the historical overview with code-only product snapshots and does not rebuild or clear a release package for publication. The full pipeline remains blocked pending documented reference-data rights.
 
 ## Delivered project
 
@@ -21,7 +21,7 @@ The historical dashboard covers 33 years and includes annual exports, imports an
 
 ## Script execution
 
-The table below records the previous complete run on 16 December; the `.bak` files in `scripts/` are archival copies and were not run. A follow-up run began on 17 December: scripts `00–21` passed, then execution was stopped as script `22` began processing local WCO and UN Comtrade reference files. No fresh package or deployment was produced from that run.
+The table below records the previous complete run on 16 December; the `.bak` files in `scripts/` are archival copies and were not run. An attempted full rebuild on 17 December was stopped after scripts `00–21` passed and script `22` began processing local WCO and UN Comtrade reference files. A separate restricted-data-free overview refresh was subsequently added and completed; its run summary is in [the execution report](71_project_execution_report.md).
 
 | Scripts | 16 December baseline | Notes |
 |---|---|---|
@@ -110,6 +110,7 @@ The model card now includes reproducible in-sample sensitivity probes. At thresh
 - WCO's official copyright notice prohibits reproduction or modification without prior written authorization, with limited permission for non-commercial quotation with attribution. No workbook-specific license or written authorization was found; the source workbooks are excluded from the visual release.
 - UN Comtrade's license agreement and data-use policy restrict redistribution/publication without permission. The local HS code-list CSVs are not included in the visual release; confirm permission before any release starts reproducing their contents.
 - The full runner now blocks before scripts `20–66` unless `TRADE_REFERENCE_DATA_AUTHORIZED=1` is set after verifying that written permission covers local processing and intended outputs. This guard does not itself grant permission; replacement suitably licensed references are an alternative.
+- The runner also has a `--customs-overview-only` mode that reruns scripts `00–19`, then builds anomaly signals and the historical overview. It skips WCO/UN Comtrade stages and release packaging; product rankings show HS codes without classification descriptions. This path refreshes the overview for internal review but does not refresh or authorize the full release package.
 - Script `25` is updated to mark relationship-label discrepancies as unresolved, but the output was not regenerated in the follow-up run. No valid exceptions or corrections were confirmed in the prior review.
 - No root-level code license was added. The repository does not assert an open-source or public-domain grant; a maintainer must make that separate licensing decision.
 - The overview map exposes its unmatched code list and coverage note. Two partners are explicitly mapped to their own distinct geometries—“The West Bank and Gaza Strip” to Palestine and “Pitcairn (UK)” to Pitcairn Islands. The remaining 18 codes stay unmapped after individual review rather than being combined with sovereign states or partial geometries. Coverage is displayed to three decimal places: at the default 2020 view, mapped values account for 99.971% of exports and 99.997% of imports; across 1988–2020, annual coverage ranges from 99.670% to 99.979% for exports and 99.750% to 99.999% for imports.
@@ -117,7 +118,17 @@ The model card now includes reproducible in-sample sensitivity probes. At thresh
 - A fresh no-key smoke test started script `69` on an ephemeral loopback port: `/api/status` returned `ready=false`, the landing page returned HTTP 200, and no model request was made. The shared browser tab on port `8765` is only a stale page; its status request gets connection refused because no service is running there now.
 - The 1988–2020 cutoff remains the declared scope, not a data-freshness defect.
 - The follow-up rebuild did not reach package creation. The existing ZIP and Pages build therefore remain stale for the source changes, and no push, merge, or deployment should happen until rights are cleared and a fresh release passes validation.
+- The separated overview refresh passed scripts `00–19`, `68`, and `67`, plus the no-key loopback server health check. It validated 113,607,322 CSV/SQLite records and the existing Parquet warehouse; the ZIP and Pages site were intentionally not rebuilt.
 
 ### Audience and narrative focus
 
 The primary reader is a trade analyst or business reader interested in export/import/balance trends, partner and product mix, unusual historical months, and selected two-year comparisons. The proposed next narrative should guide readers through the 1988 baseline, 2000s expansion, 2008–09 movement, 2011–14 balance shift, and the archive endpoint in 2020. These are descriptive waypoints, not causal explanations; story-mode implementation is a later design phase. A shareable URL that preserves the selected year and comparison pair is a candidate signature interaction; it is deferred rather than added to this release.
+
+### Separated Japan Customs overview refresh — 17 December 2026
+
+- Added `scripts/70_run_full_project.py --customs-overview-only`: scripts `00–19` rebuild the Japan Customs aggregates; scripts `68` and `67` rebuild anomaly signals and the historical overview. This excludes scripts `20–66` and does not create a ZIP or Pages package.
+- All 22 selected script steps and the loopback no-key health check passed. CSV and SQLite each reconciled to 113,607,322 records for 198801–202012; the existing Parquet warehouse passed validation.
+- The refreshed overview omits HS classification descriptions and shows the source HS6 codes only. It reuses the saved Japan Customs partner-code lookup dated 16 December 2026; the mode does not fetch a new lookup.
+- Browser checks at 320px, 390px, and 1280px found no horizontal overflow. The page labels code-only product snapshots accurately, leaves the local copilot disabled on file URLs, and raised no new console errors or failed requests.
+- The execution report now lists only dashboards produced by its selected run; a focused check covered overview-only and overview-plus-semiconductor cases. Pylance syntax checks, Python compilation, and `git diff --check` passed.
+- This is a refreshed overview for review, not a fully validated distributable release. `dist/` remains stale, the semiconductor dashboard was not rebuilt, and the full runner's reference-rights preflight remains in force.
