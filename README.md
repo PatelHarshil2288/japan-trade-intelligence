@@ -2,6 +2,8 @@
 
 An end-to-end data engineering and visualization project for Japan’s merchandise trade archive, January 1988 through December 2020. It turns 113.6 million customs records into quality-checked aggregates, interactive dashboards, a semiconductor case study, and a documented retrospective machine-learning review.
 
+[Open dashboard](https://patelharshil2288.github.io/japan-trade-intelligence/reports/japan_trade_overview_1988_2020.html) · [Data contract](reports/69_trade_overview_data_contract_draft.md) · [Proposed roadmap](#proposed-roadmap)
+
 ## Start here
 
 Open the project landing page: **[reports/index.html](reports/index.html)**.
@@ -129,3 +131,26 @@ Open `http://127.0.0.1:8765/`. A model request is made only after a user submits
 Python · DuckDB · pandas · Polars · PyArrow · scikit-learn Isolation Forest · Plotly · Delta Lake/Databricks source workflow · standalone HTML/SVG dashboards · Natural Earth geography.
 
 GitHub: [PatelHarshil2288/japan-trade-intelligence](https://github.com/PatelHarshil2288/japan-trade-intelligence).
+
+## Proposed roadmap
+
+These steps are proposals, not completed functionality:
+
+1. **Close provenance gaps:** recover the original query, retrieval date,
+   revision and source-package details where possible; verify reference-data
+   processing and redistribution rights before rerunning restricted stages.
+2. **Strengthen reconciliation:** automate aggregate, unit and dashboard
+   checks against documented source totals; add fixtures for missing partner
+   codes and cross-vintage HS mappings.
+3. **Make uncertainty navigable:** surface data coverage, unmatched map
+   partners and classification-vintage caveats next to affected charts;
+   preserve descriptive rather than causal language.
+4. **Extend analysis carefully:** assess newer customs data as a separately
+   sourced release and validate comparable definitions before joining years.
+   Benchmark anomaly candidates against simple rules and review them with
+   analysts; do not treat scores as probabilities.
+5. **Harden optional services:** before any public copilot deployment, design
+   authentication, origin restrictions, request limits, secret management,
+   privacy and cost controls; the current local server is not public hosting.
+
+Research: [UN Comtrade classification conversion](https://uncomtrade.org/docs/data-conversion/) and [GitHub repository practices](https://docs.github.com/en/repositories/creating-and-managing-repositories/best-practices-for-repositories).
